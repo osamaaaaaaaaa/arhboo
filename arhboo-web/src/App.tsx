@@ -627,6 +627,14 @@ export function App() {
         </header>
 
         <header className="ldg-mtop">
+          <button
+            type="button"
+            className="ldg-menu"
+            onClick={() => setMobileNavOpen(true)}
+            aria-label="القائمة"
+          >
+            ☰
+          </button>
           <div className="ldg-mtop-brand">
             أرحبوا
             <small>مكتب المناسبات</small>

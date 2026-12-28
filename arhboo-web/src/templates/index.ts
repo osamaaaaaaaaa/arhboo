@@ -1,6 +1,6 @@
 /* Templates: each one is a whole art direction with its own copy, not a recolour. */
 
-export type TemplateLayout = 'stitch' | 'arch' | 'ink' | 'night' | 'marble' | 'marquee' | 'custom'
+export type TemplateLayout = 'stitch' | 'arch' | 'ink' | 'night' | 'marble' | 'marquee' | 'image' | 'custom'
 
 export interface TemplateCopy {
   kicker: string
@@ -20,6 +20,8 @@ export interface InvitationTemplate {
   blurb: string
   kind: 'builtin' | 'custom'
   layout: TemplateLayout
+  /** typographic or artwork-led; the library shows the two families apart */
+  family?: 'type' | 'image'
   vars: Record<string, string>
   fonts: { display: string; body: string }
   copy: TemplateCopy
@@ -198,6 +200,130 @@ export const BUILTIN_TEMPLATES: InvitationTemplate[] = [
       inviteMessage: '{name}! {event} يوم {date} — تعال نفرح سوا: {link}',
       rsvpYes: 'جاي',
       rsvpNo: 'مش جاي',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا',
+    },
+  },
+  {
+    id: 'floral',
+    name: 'الورد',
+    family: 'image',
+    blurb: 'خلفية ورد داكنة كاملة، الاسم بلون الشامبانيا فوقها. رومانسي ثقيل.',
+    kind: 'builtin',
+    layout: 'image',
+    fonts: { display: "'Aref Ruqaa', 'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#140C11',
+      '--ivory': '#F7E9E4',
+      '--gold': '#E3B0A8',
+      '--gold-l': '#F3D2C8',
+      '--muted': '#D3BCB6',
+      '--dim': '#B9A29C',
+      '--tpl-bg': 'url(/tpl/floral.svg)',
+      '--tpl-scrim': 'linear-gradient(180deg, rgba(10,6,9,.50) 0%, rgba(10,6,9,.18) 40%, rgba(10,6,9,.68) 100%)',
+      '--tpl-plate': 'rgba(8,4,7,.55)',
+    },
+    copy: {
+      kicker: 'دعوة من القلب',
+      openHint: 'افتح الدعوة',
+      openSub: 'بين الورد',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، بين الورد والفرح، يسعدنا حضورك {event} — {date}. دعوتك: {link}',
+      rsvpYes: 'هكون معاكم',
+      rsvpNo: 'أعتذر بقلبي',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا · دعوات خاصة',
+    },
+  },
+  {
+    id: 'stone',
+    name: 'الحجر',
+    family: 'image',
+    blurb: 'رخام طبيعي فاتح بعروق رمادية، حبر داكن فوقه. هادي وراقي.',
+    kind: 'builtin',
+    layout: 'image',
+    fonts: { display: "'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#EDE7DC',
+      '--ivory': '#221C15',
+      '--gold': '#7A5F3C',
+      '--gold-l': '#5E4A2E',
+      '--muted': '#3B342A',
+      '--dim': '#5B5245',
+      '--tpl-bg': 'url(/tpl/stone.svg)',
+      '--tpl-scrim': 'linear-gradient(180deg, rgba(248,245,238,.42) 0%, rgba(248,245,238,.12) 40%, rgba(248,245,238,.55) 100%)',
+      '--tpl-plate': 'rgba(255,253,247,.80)',
+    },
+    copy: {
+      kicker: 'يتشرفون بدعوتكم',
+      openHint: 'افتحوا الدعوة',
+      openSub: 'تفضلوا بالدخول',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، يشرفنا حضوركم {event} — {date}. الدعوة على الرابط: {link}',
+      rsvpYes: 'سنحضر',
+      rsvpNo: 'نعتذر',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا · دعوات خاصة',
+    },
+  },
+  {
+    id: 'foil',
+    name: 'الذهب',
+    family: 'image',
+    blurb: 'ورق ذهبي مجعّد كامل، اسم داكن محفور عليه. للمناسبات الكبيرة.',
+    kind: 'builtin',
+    layout: 'image',
+    fonts: { display: "'Aref Ruqaa', 'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#1A1408',
+      '--ivory': '#241A08',
+      '--gold': '#3A2A0C',
+      '--gold-l': '#241A08',
+      '--muted': '#2E2410',
+      '--dim': '#463A22',
+      '--tpl-bg': 'url(/tpl/foil.svg)',
+      '--tpl-scrim': 'linear-gradient(180deg, rgba(252,242,214,.30) 0%, rgba(250,232,186,.10) 40%, rgba(246,224,170,.40) 100%)',
+      '--tpl-plate': 'rgba(255,246,220,.62)',
+    },
+    copy: {
+      kicker: 'دعوة تشريف',
+      openHint: 'افتح الدعوة',
+      openSub: 'بذهبٍ وكلام',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، يشرفنا أن تكون بيننا في {event} — {date}. دعوتك: {link}',
+      rsvpYes: 'سأحضر',
+      rsvpNo: 'أعتذر',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا · دعوات خاصة',
+    },
+  },
+  {
+    id: 'brush',
+    name: 'الخط',
+    family: 'image',
+    blurb: 'ورق أبيض وضربات حبر رطبة، الاسم بخط الرقعة. فني وحديث.',
+    kind: 'builtin',
+    layout: 'image',
+    fonts: { display: "'Aref Ruqaa', 'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#F7F5EF',
+      '--ivory': '#14110C',
+      '--gold': '#6B5B3E',
+      '--gold-l': '#14110C',
+      '--muted': '#332E26',
+      '--dim': '#544C40',
+      '--tpl-bg': 'url(/tpl/ink.svg)',
+      '--tpl-scrim': 'linear-gradient(180deg, rgba(250,249,244,.40) 0%, rgba(250,249,244,.10) 45%, rgba(250,249,244,.50) 100%)',
+      '--tpl-plate': 'rgba(253,252,247,.78)',
+    },
+    copy: {
+      kicker: 'بخط اليد',
+      openHint: 'افتح الدعوة',
+      openSub: 'حبر وورق',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، كتبناها لك بخط اليد: {event} — {date}. الدعوة: {link}',
+      rsvpYes: 'هحضر',
+      rsvpNo: 'مش هقدر',
       passLabel: 'بطاقة الدخول',
       footer: 'أرحبوا',
     },

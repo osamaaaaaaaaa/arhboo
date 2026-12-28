@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react'
 import { BUILTIN_TEMPLATES, type CustomTemplate, type InvitationTemplate } from '../../templates'
+import { ImageUploader } from '../../components/ui/ImageUploader'
 
 interface Props {
+  userId: string
   currentTemplateId: string
   currentMessage: string
   inviteLink: string | null
@@ -24,7 +26,19 @@ const Mini: React.FC<{ tpl: InvitationTemplate; active: boolean; onPick: () => v
   link,
 }) => (
   <div className={`tpl-card${active ? ' on' : ''}`} style={tpl.vars as React.CSSProperties}>
-    <div className="tpl-face" data-tpl={tpl.layout}>
+    <div
+      className="tpl-face"
+      data-tpl={tpl.layout}
+      style={
+        tpl.family === 'image' && tpl.vars['--tpl-bg']
+          ? {
+              backgroundImage: `${tpl.vars['--tpl-scrim'] ? '' : ''}${tpl.vars['--tpl-bg']}`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }
+          : undefined
+      }
+    >
       <span className="tpl-brand">أرحبوا</span>
       <span className="tpl-name" style={{ fontFamily: tpl.fonts.display }}>مريم &amp; فيصل</span>
       <span className="tpl-kick" style={{ fontFamily: tpl.fonts.body }}>{tpl.copy.kicker}</span>
@@ -48,6 +62,7 @@ const Mini: React.FC<{ tpl: InvitationTemplate; active: boolean; onPick: () => v
 )
 
 export const TemplateLibrary: React.FC<Props> = ({
+  userId,
   currentTemplateId,
   currentMessage,
   inviteLink,
@@ -112,17 +127,25 @@ export const TemplateLibrary: React.FC<Props> = ({
         <p className="ldg-note">كل قالب اتجاه كامل: تخطيط وخط وصياغة. مش لون متغير.</p>
       </header>
 
-      <div className="tpl-grid">
-        {BUILTIN_TEMPLATES.map((t) => (
-          <Mini
-            key={t.id}
-            tpl={t}
-            active={currentTemplateId === t.id}
-            onPick={() => onPick(t)}
-            link={inviteLink}
-          />
-        ))}
-      </div>
+      {(['type', 'image'] as const).map((fam) => (
+        <div className="tpl-family" key={fam}>
+          <h3 className="tpl-family-h">
+            {fam === 'type' ? 'تصميمات خطية' : 'تصميمات بصور كاملة'}
+            <em>{fam === 'type' ? 'الخط والشكل هو البطل' : 'خلفية فنية كاملة والنص فوقها'}</em>
+          </h3>
+          <div className="tpl-grid">
+            {BUILTIN_TEMPLATES.filter((t) => (t.family || 'type') === fam).map((t) => (
+              <Mini
+                key={t.id}
+                tpl={t}
+                active={currentTemplateId === t.id}
+                onPick={() => onPick(t)}
+                link={inviteLink}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
 
       <div className="tpl-custom">
         <div className="tpl-custom-head">
@@ -137,11 +160,16 @@ export const TemplateLibrary: React.FC<Props> = ({
             <label className="studio-label">اسم التصميم</label>
             <input className="studio-input" value={name} onChange={(e) => setName(e.target.value)} />
 
-            <label className="studio-label">صورة الخلفية (رابط)</label>
+            <label className="studio-label">صورة الخلفية</label>
+            <ImageUploader
+              userId={userId}
+              value={background || undefined}
+              onChange={(url) => setBackground(url || '')}
+            />
             <input
               className="studio-input"
               dir="ltr"
-              placeholder="https://…"
+              placeholder="أو الصق رابط الصورة"
               value={background}
               onChange={(e) => setBackground(e.target.value)}
             />

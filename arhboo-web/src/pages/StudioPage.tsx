@@ -214,6 +214,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
       </header>
 
       <TemplateLibrary
+        userId={userId}
         currentTemplateId={config.templateId || BUILTIN_TEMPLATES[0].id}
         currentMessage={config.inviteMessage || ''}
         inviteLink={currentEvent ? buildInviteUrl(window.location.origin, currentEvent.id) : null}

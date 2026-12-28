@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="18%" r="90%">
+      <stop offset="0" stop-color="#3A2230"/><stop offset="55%" stop-color="#1A1017"/><stop offset="100%" stop-color="#0C070A"/>
+    </radialGradient>
+    <g id="bloom">
+      <g stroke="#D9A6A0" stroke-width="1.1" fill="none" opacity=".85">
+        <path d="M0 0c14-26 44-30 58-10 12 17 2 40-20 46-24 6-44-12-38-36Z"/>
+        <path d="M0 0c18-8 34 2 36 18 2 18-16 30-32 22-18-9-22-28-4-40Z"/>
+        <path d="M0 0c8 12 6 26-4 34"/>
+      </g>
+      <g stroke="#C9A25B" stroke-width=".9" fill="none" opacity=".8">
+        <path d="M0 0c-18 14-20 40-4 54 14 12 34 6 40-10"/>
+        <circle cx="4" cy="6" r="3"/>
+      </g>
+    </g>
+    <g id="leaf">
+      <path d="M0 0c16-6 34 2 40 16-14 8-32 4-40-16Z" fill="#3E4A3A" opacity=".55"/>
+      <path d="M0 0c14-4 30 2 38 14" stroke="#7E8C6E" stroke-width=".8" fill="none" opacity=".7"/>
+    </g>
+  </defs>
+  <rect width="900" height="1600" fill="url(#bg)"/>
+  <g opacity="1">
+    <use href="#bloom" transform="translate(120 210) scale(1.5) rotate(-12)"/>
+    <use href="#bloom" transform="translate(760 300) scale(1.25) rotate(24)"/>
+    <use href="#bloom" transform="translate(200 1330) scale(1.35) rotate(8)"/>
+    <use href="#bloom" transform="translate(700 1240) scale(1.15) rotate(-30)"/>
+    <use href="#bloom" transform="translate(450 120) scale(.9) rotate(60)"/>
+    <use href="#leaf" transform="translate(300 420) scale(2) rotate(-18)"/>
+    <use href="#leaf" transform="translate(640 520) scale(1.8) rotate(14)"/>
+    <use href="#leaf" transform="translate(360 1130) scale(2.1) rotate(-6)"/>
+    <use href="#leaf" transform="translate(620 1090) scale(1.7) rotate(22)"/>
+  </g>
+  <g stroke="#C9A25B" stroke-width="1" fill="none" opacity=".5">
+    <path d="M0 900c120-40 220 40 340 10s200-70 320-30 180 20 240 0"/>
+    <path d="M0 930c130-30 210 50 330 20s210-60 330-20 170 10 240-10"/>
+  </g>
+</svg>

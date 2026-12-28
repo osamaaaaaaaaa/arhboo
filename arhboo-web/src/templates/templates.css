@@ -128,3 +128,83 @@
 .zari[data-tpl="ink"] .evsub { color: #3A3A3A; }
 .zari[data-tpl="arch"] .dt, .zari[data-tpl="marble"] .dt, .zari[data-tpl="ink"] .dt { color: #3F392F; }
 .zari[data-tpl="marquee"] .tapHint, .zari[data-tpl="night"] .tapHint { color: #D8D2C4; }
+
+/* --- image designs: full-bleed artwork with a built-in scrim --- */
+.zari[data-tpl="image"] .sheet {
+  background-image: var(--tpl-bg, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.zari[data-tpl="image"] .grain { opacity: .02; }
+.zari[data-tpl="image"] .cover { gap: 22px; padding: 0 22px 56px; }
+.zari[data-tpl="image"] .cover::before {
+  content: ""; position: absolute; inset: 0; background: var(--tpl-scrim, rgba(0,0,0,.45));
+  pointer-events: none;
+}
+.zari[data-tpl="image"] .nameWrap::before {
+  content: ""; position: absolute; inset: -22px -10px; z-index: -1;
+  background: radial-gradient(60% 60% at 50% 45%, var(--tpl-plate, rgba(0,0,0,.35)), transparent 72%);
+}
+.zari[data-tpl="image"] .medallion,
+.zari[data-tpl="image"] .threadSvg,
+.zari[data-tpl="image"] .threadWide,
+.zari[data-tpl="image"] .halo { display: none; }
+.zari[data-tpl="image"] .frameS { inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); opacity: .7; }
+.zari[data-tpl="image"] .nameWrap { position: relative; z-index: 3; }
+.zari[data-tpl="image"] .stitchName { height: 104px; }
+.zari[data-tpl="image"] .stitchName .ghost { display: none; }
+.zari[data-tpl="image"] .stitchName .thread { stroke: none; fill: var(--gold-l); font-size: 42px; }
+.zari[data-tpl="image"] .kick { font-size: 11px; letter-spacing: .16em; }
+.zari[data-tpl="image"] .evname { font-size: 23px; }
+.zari[data-tpl="image"] .evsub { font-size: 13.5px; line-height: 2.1; }
+.zari[data-tpl="image"] .brandT { position: relative; top: auto; z-index: 3; letter-spacing: .2em; }
+.zari[data-tpl="image"] .tapHint { position: relative; bottom: auto; z-index: 3; margin-top: 12px; }
+.zari[data-tpl="image"] main { position: relative; z-index: 2; background: var(--cloth); }
+
+/* legibility over busy artwork: every image design carries its own shadow */
+.zari[data-tplid="floral"] .stitchName .thread,
+.zari[data-tplid="floral"] .evname,
+.zari[data-tplid="floral"] .kick,
+.zari[data-tplid="foil"] .stitchName .thread,
+.zari[data-tplid="foil"] .evname,
+.zari[data-tplid="foil"] .kick,
+.zari[data-tplid="stone"] .stitchName .thread,
+.zari[data-tplid="stone"] .evname,
+.zari[data-tplid="brush"] .stitchName .thread,
+.zari[data-tplid="brush"] .evname {
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
+  text-shadow: 0 1px 12px rgba(0,0,0,.28);
+}
+.zari[data-tplid="stone"] .stitchName .thread,
+.zari[data-tplid="stone"] .evname { filter: drop-shadow(0 1px 1px rgba(255,255,255,.7)); text-shadow: 0 1px 10px rgba(255,255,255,.55); }
+.zari[data-tplid="foil"] .stitchName .thread,
+.zari[data-tplid="foil"] .evname { filter: drop-shadow(0 1px 1px rgba(255,246,214,.8)); text-shadow: 0 1px 10px rgba(255,246,214,.6); }
+.zari[data-tplid="brush"] .stitchName .thread,
+.zari[data-tplid="brush"] .evname { filter: drop-shadow(0 1px 1px rgba(255,255,255,.75)); }
+.zari[data-tpl="image"] .evsub { color: var(--muted); }
+
+/* light artwork (stone, brush) needs dark type, not ivory */
+.zari[data-tplid="stone"] .stitchName .thread,
+.zari[data-tplid="brush"] .stitchName .thread { fill: #241F18; }
+.zari[data-tplid="stone"] .evname,
+.zari[data-tplid="brush"] .evname { color: #241F18; }
+.zari[data-tplid="stone"] .kick,
+.zari[data-tplid="brush"] .kick { color: #7A5A22; }
+.zari[data-tplid="stone"] .evsub,
+.zari[data-tplid="brush"] .evsub { color: #4E463B; }
+.zari[data-tplid="stone"] .brandT,
+.zari[data-tplid="stone"] .tapHint,
+.zari[data-tplid="stone"] .tapHint em,
+.zari[data-tplid="brush"] .brandT,
+.zari[data-tplid="brush"] .tapHint,
+.zari[data-tplid="brush"] .tapHint em { color: #4E463B; }
+.zari[data-tplid="stone"] .frameS,
+.zari[data-tplid="brush"] .frameS { opacity: .4; }
+.zari[data-tplid="stone"] .tapHint em,
+.zari[data-tplid="brush"] .tapHint em { color: #6B6154; }
+
+/* image designs: solid name (no stitch-mask reveal), no hint overlap */
+.zari[data-tpl="image"] .stitchName .thread { mask: none; -webkit-mask: none; font-size: 34px; }
+.zari[data-tpl="image"] .stitchName { height: 92px; }
+.zari[data-tpl="image"][data-tplid] .tapHint { bottom: 0; margin-top: 20px; }

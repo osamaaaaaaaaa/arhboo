@@ -431,6 +431,7 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
     <div
       className={`zari${armed ? ' armed' : ''}${opened ? ' opened' : ''}`}
       data-tpl={tpl.layout}
+      data-tplid={tpl.id}
       style={tplVars}
       ref={rootRef}
     >
@@ -498,9 +499,11 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
                     </text>
                   </mask>
                 </defs>
-                <text className="ghost" x="150" y="60" textAnchor="middle">
-                  {coverName}
-                </text>
+                {tpl.layout === 'stitch' && (
+                  <text className="ghost" x="150" y="60" textAnchor="middle">
+                    {coverName}
+                  </text>
+                )}
                 <text className="thread" x="150" y="60" textAnchor="middle" mask="url(#zari-sew-mask)">
                   {coverName}
                 </text>
@@ -531,7 +534,14 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
               onClick={openInvitation}
               aria-label="افتح الدعوة"
             />
-            <div className="tapHint">
+            <div
+              className="tapHint"
+              style={
+                tpl.layout === 'image'
+                  ? { position: 'relative', bottom: 'auto', marginTop: '24px' }
+                  : undefined
+              }
+            >
               {tpl.copy.openHint}
               <em>{tpl.copy.openSub}</em>
             </div>

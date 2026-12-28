@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBFAF6"/><stop offset="100%" stop-color="#F2EFE6"/>
+    </linearGradient>
+    <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/>
+      <feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="900" height="1600" fill="url(#paper)"/>
+  <g fill="#0D0B08" opacity=".92">
+    <path d="M-30 300C120 250 220 300 320 290c60-6 96-26 120-52-14 44-52 84-118 96-96 18-208-8-352 34Z"/>
+    <path d="M420 196c60-30 132-26 186 6-46 30-118 34-186-6Z" opacity=".8"/>
+    <path d="M-20 640c130 20 236 84 330 160 44 36 72 78 84 122-52-46-104-84-176-124C136 752 60 716-20 700Z"/>
+    <path d="M-40 1080c150-30 268-6 372 48 58 30 96 66 118 104-56-34-118-62-196-84-96-28-190-30-294-18Z"/>
+    <path d="M560 1180c92-24 178-10 246 30-70 34-160 42-246-30Z" opacity=".85"/>
+    <path d="M660 320c74-18 140 2 186 40-58 22-134 18-186-40Z" opacity=".7"/>
+    <circle cx="300" cy="470" r="11"/><circle cx="342" cy="500" r="6"/><circle cx="268" cy="512" r="4"/>
+    <circle cx="700" cy="820" r="9"/><circle cx="736" cy="852" r="5"/>
+    <circle cx="180" cy="900" r="7"/><circle cx="212" cy="932" r="4"/><circle cx="150" cy="944" r="3"/>
+    <circle cx="520" cy="1400" r="8"/><circle cx="556" cy="1428" r="4"/>
+  </g>
+  <rect width="900" height="1600" filter="url(#fiber)" opacity=".05"/>
+</svg>
