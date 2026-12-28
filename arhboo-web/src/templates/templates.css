@@ -722,3 +722,68 @@
   .zari[data-tpl="paper"] .plate .head h1 { font-size: 46px; }
   .zari[data-tpl="paper"] .plate .guest .nm { font-size: 40px; }
 }
+
+/* ---- الورق: the cover is the same paper suite, before the card is opened ---- */
+.zari[data-tpl="paper"] .cover {
+  background-color: #FBF2ED;
+  background-image:
+    radial-gradient(76% 44% at 86% 2%, rgba(247,214,208,.85), transparent 62%),
+    radial-gradient(64% 38% at 4% 100%, rgba(243,224,212,.7), transparent 64%),
+    linear-gradient(180deg, #FDF7F3 0%, #F9EFE9 58%, #F5E8E1 100%);
+}
+/* the stitch cover's furniture has no place on paper */
+.zari[data-tpl="paper"] .cover .halo,
+.zari[data-tpl="paper"] .cover .frameS,
+.zari[data-tpl="paper"] .cover .medallion,
+.zari[data-tpl="paper"] .cover .threadSvg,
+.zari[data-tpl="paper"] .cover .threadWide,
+.zari[data-tpl="paper"] .cover .stitchName { display: none; }
+.zari[data-tpl="paper"] .cover .brandT { color: var(--gold); letter-spacing: .16em; }
+
+/* the card the cover prints on */
+.zari[data-tpl="paper"] .cover .nameWrap {
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; max-width: 460px;
+  margin: 0 auto; padding: 34px 20px 78px;
+  background: #FFFCF9;
+  box-shadow: 0 18px 46px rgba(74,52,40,.13), inset 0 0 0 1px rgba(176,138,74,.10);
+}
+.zari[data-tpl="paper"] .cover .nameWrap::before {
+  content: ""; position: absolute; top: -26px; left: -24px; width: 124px; height: 144px; pointer-events: none;
+  background: url("/tpl/paper-floral.svg") center / contain no-repeat;
+}
+.zari[data-tpl="paper"] .cover .nameWrap::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; pointer-events: none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none' fill='none'><path d='M0 .8 L150 44 L300 .8' stroke='%23C79E5C' stroke-width='1' opacity='.65' vector-effect='non-scaling-stroke'/><path d='M150 44 L144 50 L150 56 L156 50 Z' fill='%23C79E5C' opacity='.8'/></svg>") center top / 100% 100% no-repeat,
+    linear-gradient(180deg, #26334F 0%, #1B2540 100%);
+  border-top: 1px solid rgba(199,158,92,.45);
+}
+.zari[data-tpl="paper"] .cover .mono { order: 1; }
+.zari[data-tpl="paper"] .cover .kick { order: 2; font-size: 10px; letter-spacing: .14em; color: var(--gold); margin: 0 0 6px; }
+.zari[data-tpl="paper"] .cover .evname {
+  order: 3; font-family: 'Amiri', serif; font-size: 30px; line-height: 1.3; color: var(--ivory);
+  margin: 0; text-wrap: balance; font-weight: 700;
+}
+.zari[data-tpl="paper"] .cover .under {
+  order: 4; width: 78px; height: 1px; margin: 14px auto 0; background-image: none; background-color: var(--gold); opacity: .55;
+}
+.zari[data-tpl="paper"] .cover .cName {
+  order: 5; font-family: 'Amiri', serif; font-size: 27px; line-height: 1.5; color: var(--gold); margin: 16px 0 0;
+}
+.zari[data-tpl="paper"] .cover .evsub {
+  order: 6; font-size: 11.5px; line-height: 1.95; color: var(--muted); margin: 14px 0 0;
+}
+.zari[data-tpl="paper"] .cover .tapHint { position: static; bottom: auto; color: #7A6A55; }
+.zari[data-tpl="paper"] .cover .tapHint em { color: var(--gold); }
+.zari[data-tpl="paper"] .cover .coverBtn:focus-visible { outline: 1px solid var(--gold); outline-offset: -12px; }
+
+@media (min-width: 1024px) {
+  .zari[data-tpl="paper"] .cover .nameWrap { max-width: 560px; padding: 40px 34px 92px; }
+  .zari[data-tpl="paper"] .cover .nameWrap::before { width: 168px; height: 194px; top: -34px; left: -32px; }
+  .zari[data-tpl="paper"] .cover .nameWrap::after { height: 72px; }
+  .zari[data-tpl="paper"] .cover .mono { width: 92px; height: 92px; font-size: 29px; margin-bottom: 22px; }
+  .zari[data-tpl="paper"] .cover .evname { font-size: 42px; }
+  .zari[data-tpl="paper"] .cover .cName { font-size: 34px; }
+  .zari[data-tpl="paper"] .cover .evsub { font-size: 13px; }
+}

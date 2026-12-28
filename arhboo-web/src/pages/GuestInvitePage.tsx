@@ -490,6 +490,19 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
             </svg>
 
             <div className="nameWrap">
+              {tpl.layout === 'paper' && (
+                <div className="mono" aria-hidden="true">
+                  {monogram.length > 1 ? (
+                    <>
+                      <span>{monogram[0]}</span>
+                      <span className="monoJoin" />
+                      <span>{monogram[1]}</span>
+                    </>
+                  ) : (
+                    <span>{monogram[0] ?? '❖'}</span>
+                  )}
+                </div>
+              )}
               <p className="kick">{tpl.copy.kicker}</p>
               <svg
                 className="stitchName"
@@ -528,6 +541,7 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
                 </text>
               </svg>
               <div className="under" />
+              {tpl.layout === 'paper' && <p className="cName">{coverName}</p>}
               <p className="evname">{eventTitle}</p>
               <p className="evsub">
                 {dateLine.greg} · {dateLine.time}
