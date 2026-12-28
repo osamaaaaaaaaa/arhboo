@@ -610,7 +610,7 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
           </div>
 
           <div className="guest reveal">
-            <p className="to">دعوة مُخيَّطة لك</p>
+            <p className="to">{tpl.copy.guestLine || 'دعوة مُخيَّطة لك'}</p>
             <p className="nm">{coverName}</p>
           </div>
 

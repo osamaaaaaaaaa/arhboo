@@ -779,7 +779,11 @@
 .zari[data-tpl="paper"] .cover .coverBtn:focus-visible { outline: 1px solid var(--gold); outline-offset: -12px; }
 
 @media (min-width: 1024px) {
-  .zari[data-tpl="paper"] .cover .nameWrap { max-width: 560px; padding: 40px 34px 92px; }
+  .zari[data-tpl="paper"] .cover { padding: 0 24px; }
+  .zari[data-tpl="paper"] .cover .nameWrap {
+    max-width: 640px; min-height: min(720px, 76vh);
+    justify-content: center; padding: 56px 48px 104px;
+  }
   .zari[data-tpl="paper"] .cover .nameWrap::before { width: 168px; height: 194px; top: -34px; left: -32px; }
   .zari[data-tpl="paper"] .cover .nameWrap::after { height: 72px; }
   .zari[data-tpl="paper"] .cover .mono { width: 92px; height: 92px; font-size: 29px; margin-bottom: 22px; }
