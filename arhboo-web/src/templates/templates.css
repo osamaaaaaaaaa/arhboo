@@ -548,3 +548,89 @@
   .zari[data-tpl="arch"] .plate::before { background-image: url("/tpl/arch-frame.svg?v=2"); }
   .zari[data-tpl="arch"] .head::before { width: 128px; height: 58px; margin-bottom: 14px; }
 }
+
+/* =====================================================================
+   اللوحة · a framed poster hung on a wall.
+   Structure: a moulded frame with mitred corners, a mount line, and the
+   poster inside — one loud colour band across the top, an engraved plate
+   for the guest's name, the venue ruled off below.
+   ===================================================================== */
+.zari[data-tpl="marquee"] .sheet {
+  background-color: #0A0A0A;
+  background-image:
+    radial-gradient(64% 34% at 50% 18%, rgba(255,197,49,.10), transparent 72%),
+    linear-gradient(180deg, #151515 0%, #0A0A0A 46%, #050505 100%);
+}
+.zari[data-tpl="marquee"] .sheet::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.010) 0 1px, transparent 1px 7px);
+}
+.zari[data-tpl="marquee"] .plate {
+  position: relative;
+  margin: 14px auto 0;
+  padding: 0 0 20px;
+  background: #111111;
+  /* the frame's profile, outside in: gold moulding, black groove, gold lip,
+     then the ivory mount board the poster is hinged to */
+  border: 12px solid #F5EEE0;
+  box-shadow:
+    0 0 0 5px #FFC531,
+    0 0 0 7px rgba(12,12,12,.92),
+    0 0 0 11px #FFC531,
+    0 26px 60px rgba(0,0,0,.55);
+}
+/* the band: kicker, title and date on one loud strip */
+.zari[data-tpl="marquee"] .plate .head {
+  text-align: center;
+  padding: 20px 14px 18px;
+  background: var(--gold);
+  color: #111;
+}
+.zari[data-tpl="marquee"] .plate .head .k { color: rgba(17,17,17,.72); letter-spacing: .16em; margin-bottom: 8px; }
+.zari[data-tpl="marquee"] .plate .head h1 { color: #111; font-weight: 800; letter-spacing: -.01em; }
+.zari[data-tpl="marquee"] .plate .head .u { background: rgba(17,17,17,.4); margin: 14px auto 0; }
+.zari[data-tpl="marquee"] .plate .head .dt { color: rgba(17,17,17,.78); margin-top: 12px; }
+.zari[data-tpl="marquee"] .plate .head .dt b { color: #111; font-weight: 700; }
+/* the engraved plate that carries the guest's name */
+.zari[data-tpl="marquee"] .plate .guest {
+  margin: 26px 18px 0;
+  padding: 16px 12px 18px;
+  border: 1px solid rgba(255,197,49,.5);
+  background: linear-gradient(180deg, rgba(255,197,49,.07), rgba(255,197,49,.015));
+  text-align: center;
+}
+.zari[data-tpl="marquee"] .plate .guest .to {
+  color: var(--gold); letter-spacing: .18em; font-size: 9px; margin-bottom: 8px;
+}
+.zari[data-tpl="marquee"] .plate .guest .nm {
+  color: var(--ivory); font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-weight: 800; font-size: 32px; line-height: 1.4; letter-spacing: -.01em;
+  text-shadow: none;
+}
+.zari[data-tpl="marquee"] .plate .patch {
+  margin: 20px 18px 0;
+  border-top: 1px solid rgba(255,197,49,.32);
+  border-bottom: 1px solid rgba(255,197,49,.32);
+  padding: 16px 10px;
+}
+.zari[data-tpl="marquee"] .plate .patch .lbl { background: #111111; color: var(--gold); }
+.zari[data-tpl="marquee"] .plate .patch p { color: var(--ivory); }
+.zari[data-tpl="marquee"] .plate .patch p + p { color: var(--muted); }
+
+@media (min-width: 1024px) {
+  .zari[data-tpl="marquee"] .plate { max-width: 560px; padding-bottom: 26px; }
+  .zari[data-tpl="marquee"] .plate {
+    border-width: 18px;
+    box-shadow:
+      0 0 0 7px #FFC531,
+      0 0 0 10px rgba(12,12,12,.92),
+      0 0 0 16px #FFC531,
+      0 32px 74px rgba(0,0,0,.6);
+  }
+  .zari[data-tpl="marquee"] .plate .head { padding: 34px 26px 30px; }
+  .zari[data-tpl="marquee"] .plate .head h1 { font-size: 52px; }
+  .zari[data-tpl="marquee"] .plate .guest { margin: 34px 26px 0; padding: 22px 18px 24px; }
+  .zari[data-tpl="marquee"] .plate .guest .nm { font-size: 44px; }
+  .zari[data-tpl="marquee"] .plate .patch { margin: 26px 26px 0; padding: 20px 14px; }
+}
