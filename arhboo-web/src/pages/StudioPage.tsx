@@ -14,17 +14,25 @@ interface StudioPageProps {
   onNavigate: (route: AppRoute) => void
 }
 
+const NBSP = '\u00A0'
+
+function bindDate(text: string): string {
+  return text.replace(/\s+/g, NBSP)
+}
+
 function eventDateLabel(iso?: string): string {
-  if (!iso) return 'الأربعاء ٢٧ يناير'
+  if (!iso) return bindDate('الأربعاء ٢٧ يناير')
   try {
-    return new Intl.DateTimeFormat('ar-EG-u-nu-arab', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    }).format(new Date(iso))
+    return bindDate(
+      new Intl.DateTimeFormat('ar-EG-u-nu-arab', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date(iso))
+    )
   } catch {
-    return iso
+    return bindDate(iso)
   }
 }
 
@@ -36,7 +44,8 @@ function shortInviteUrl(url: string | null): string {
   return `${m[1]}/${m[2]}/${token.slice(0, 8)}…`
 }
 
-const THEME_OPTIONS: SelectOption[] = [  { value: 'obsidian', label: 'ملكي أوبسيديان وزري (هوية أرحبوا)' },
+const THEME_OPTIONS: SelectOption[] = [
+  { value: 'obsidian', label: 'ملكي أوبسيديان وزري (هوية أرحبوا)' },
   { value: 'emerald_ivory', label: 'فاخر عربي أصيل (زمردي وعاجي وذهبي)' },
   { value: 'blush_gold', label: 'عاجي ملكي ناعم (Ivory & Bronze)' },
   { value: 'gold', label: 'كلاسيكي ذهبي داكن (Royal Gold)' },
