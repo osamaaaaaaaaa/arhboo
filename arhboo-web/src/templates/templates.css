@@ -226,3 +226,19 @@
 .zari[data-tplid="brush"] .nameWrap { margin-top: auto; text-align: left; }
 .zari[data-tplid="brush"] .under { width: 120px; margin: 16px auto 0 0; }
 .zari[data-tplid="brush"] .tapHint { text-align: left; }
+
+/* stone: clean stone behind the type, veins stay at the edges */
+.zari[data-tplid="stone"] .nameWrap::before {
+  inset: -34px -22px -26px;
+  background: radial-gradient(72% 74% at 50% 46%, rgba(243,238,229,.98) 0%, rgba(243,238,229,.92) 58%, rgba(243,238,229,0) 84%);
+}
+@media (max-width: 520px) {
+  .zari[data-tplid="stone"] .cover { padding: 17vh 26px 40px; }
+  .zari[data-tplid="stone"] .evname { margin-bottom: 10px; }
+  .zari[data-tplid="stone"] .evsub { margin-top: 16px; line-height: 2.2; }
+  .zari[data-tplid="stone"] .tapHint { color: #3B342A; }
+  .zari[data-tplid="stone"] .tapHint em { color: #4E463B; }
+  .zari[data-tplid="brush"] .cover { padding: 0 26px 42px; }
+  .zari[data-tplid="brush"] .nameWrap { padding: 0; margin-left: 0; }
+  .zari[data-tplid="brush"] .evsub { margin-top: 12px; }
+}

@@ -252,7 +252,7 @@ export const BUILTIN_TEMPLATES: InvitationTemplate[] = [
       '--dim': '#5B5245',
       '--tpl-bg': 'url(/tpl/stone.svg)',
       '--tpl-scrim': 'linear-gradient(180deg, rgba(248,245,238,.42) 0%, rgba(248,245,238,.12) 40%, rgba(248,245,238,.55) 100%)',
-      '--tpl-plate': 'rgba(255,253,247,.80)',
+      '--tpl-plate': 'rgba(243,238,229,.97)',
     },
     copy: {
       kicker: 'يتشرفون بدعوتكم',

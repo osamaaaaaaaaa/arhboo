@@ -46,7 +46,7 @@ const Mini: React.FC<{ tpl: InvitationTemplate; active: boolean; onPick: () => v
     <div className="tpl-body">
       <h3>{tpl.name}</h3>
       <p>{tpl.blurb}</p>
-      <p className="tpl-msg">{tpl.copy.inviteMessage}</p>
+      <p className="tpl-msg">{previewMessage(tpl)}</p>
       <div className="tpl-actions">
         <button type="button" className="ldg-primary" onClick={onPick}>
           {active ? 'مختار' : 'اختر'}
@@ -229,3 +229,20 @@ export const TemplateLibrary: React.FC<Props> = ({
     </section>
   )
 }
+
+const SAMPLE = {
+  name: 'كريم الشاذلي',
+  event: 'حفل زفاف تجريبي',
+  date: 'الأربعاء ٢٧ يناير',
+  link: 'arhboo.web.app/i/…',
+}
+
+function previewMessage(tpl: { copy: { inviteMessage: string } }) {
+  return tpl.copy.inviteMessage
+    .replace(/\{name\}/g, SAMPLE.name)
+    .replace(/\{event\}/g, SAMPLE.event)
+    .replace(/\{date\}/g, SAMPLE.date)
+    .replace(/\{link\}/g, SAMPLE.link)
+}
+
+

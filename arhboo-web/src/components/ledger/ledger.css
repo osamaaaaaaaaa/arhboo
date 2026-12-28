@@ -84,9 +84,13 @@
 }
 
 .ldg-drawer .ldg-side {
-  display: flex; width: 260px; border-left: 1px solid var(--rule);
-  background: var(--ink); height: 100%; overflow-y: auto;
+  display: flex; flex-direction: column; width: 260px; border-left: 1px solid var(--rule);
+  background: var(--ink); height: 100dvh; max-height: 100dvh;
+  overflow-y: auto; overscroll-behavior: contain; padding-bottom: 16px;
 }
+.ldg-drawer .ldg-side .ldg-nav { flex: 0 0 auto; }
+.ldg-drawer .ldg-side .ldg-nav button { padding: 10px 0; }
+.ldg-drawer .ldg-side > * { flex-shrink: 0; }
 
 @media (max-width: 900px) {
   .ldg-topbar { display: none; }
