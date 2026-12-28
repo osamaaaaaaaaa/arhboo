@@ -230,9 +230,21 @@
 /* stone: clean stone behind the type, veins stay at the edges */
 .zari[data-tplid="stone"] .nameWrap::before {
   inset: -34px -22px -26px;
-  background: radial-gradient(72% 74% at 50% 46%, rgba(243,238,229,.98) 0%, rgba(243,238,229,.92) 58%, rgba(243,238,229,0) 84%);
+  background: radial-gradient(56% 62% at 50% 46%, rgba(243,238,229,.95) 0%, rgba(243,238,229,.80) 42%, rgba(243,238,229,.26) 66%, rgba(243,238,229,0) 86%);
+  filter: blur(18px);
 }
 @media (max-width: 520px) {
+  /* phone: the embroidered name is too small to read as thread - set it solid */
+  .zari[data-tpl="zari"] .stitchName .thread,
+  .zari[data-tplid="zari"] .stitchName .thread,
+  .zari[data-tpl="marble"] .stitchName .thread,
+  .zari[data-tplid="marble"] .stitchName .thread { mask: none; -webkit-mask: none; }
+  .zari[data-tpl="zari"] .stitchName .ghost,
+  .zari[data-tplid="zari"] .stitchName .ghost,
+  .zari[data-tpl="marble"] .stitchName .ghost,
+  .zari[data-tplid="marble"] .stitchName .ghost { display: none; }
+  .zari[data-tpl="zari"] .stitchName .thread,
+  .zari[data-tplid="zari"] .stitchName .thread { stroke: none; fill: var(--gold-l); }
   .zari[data-tplid="stone"] .cover { padding: 17vh 26px 40px; }
   .zari[data-tplid="stone"] .evname { margin-bottom: 10px; }
   .zari[data-tplid="stone"] .evsub { margin-top: 16px; line-height: 2.2; }
