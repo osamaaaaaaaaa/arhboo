@@ -543,7 +543,8 @@
   .zari[data-tpl="stitch"] .sheet::after { width: 16px; }
   .zari[data-tpl="arch"] .sheet { border-left-color: rgba(63,92,70,.16); border-right-color: rgba(63,92,70,.16); }
   .zari[data-tpl="arch"] .colSide { border-right-color: rgba(63,92,70,.22); }
-  .zari[data-tpl="arch"] .plate { max-width: 560px; padding: 21% 44px 36px; }
+  .zari[data-tpl="arch"] .plate { max-width: 560px; padding: 30% 44px 36px; }
+  .zari[data-tpl="arch"] .plate .head { padding-bottom: 18px; }
   .zari[data-tpl="arch"] .plate::before { background-image: url("/tpl/arch-frame.svg?v=2"); }
   .zari[data-tpl="arch"] .head::before { width: 128px; height: 58px; margin-bottom: 14px; }
 }
