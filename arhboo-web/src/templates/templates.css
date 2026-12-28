@@ -685,7 +685,7 @@
 .zari[data-tpl="paper"] .monoJoin { width: 1px; height: 20px; background: var(--gold); opacity: .55; }
 .zari[data-tpl="paper"] .plate .head { text-align: center; padding-bottom: 4px; }
 .zari[data-tpl="paper"] .plate .head .k { color: var(--gold); letter-spacing: .1em; margin-bottom: 10px; }
-.zari[data-tpl="paper"] .plate .head h1 { font-family: 'Amiri', serif; color: var(--ivory); font-weight: 700; }
+.zari[data-tpl="paper"] .plate .head h1 { font-family: 'Amiri', serif; color: var(--ivory); font-weight: 700; text-wrap: balance; line-height: 1.25; }
 .zari[data-tpl="paper"] .plate .head .u { background: var(--gold); opacity: .55; margin: 14px auto 0; }
 .zari[data-tpl="paper"] .plate .head .dt { color: var(--muted); }
 .zari[data-tpl="paper"] .plate .head .dt b { color: var(--gold); font-weight: 400; }
