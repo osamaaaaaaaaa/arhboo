@@ -634,3 +634,91 @@
   .zari[data-tpl="marquee"] .plate .guest .nm { font-size: 44px; }
   .zari[data-tpl="marquee"] .plate .patch { margin: 26px 26px 0; padding: 20px 14px; }
 }
+
+/* =====================================================================
+   الورق · a paper suite.
+   Structure: pale blush paper, an ivory card printed on it, a drawn spray
+   at one corner, the couple's initials in a ring, and the navy envelope the
+   card came out of along the bottom edge. No weave, no arch, no frame.
+   ===================================================================== */
+.zari[data-tpl="paper"] .sheet {
+  background-color: #FBF2ED;
+  background-image:
+    radial-gradient(76% 44% at 86% 2%, rgba(247,214,208,.85), transparent 62%),
+    radial-gradient(64% 38% at 4% 100%, rgba(243,224,212,.7), transparent 64%),
+    linear-gradient(180deg, #FDF7F3 0%, #F9EFE9 58%, #F5E8E1 100%);
+}
+.zari[data-tpl="paper"] .sheet::before {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23p)' opacity='.07'/></svg>") 0 0 / 180px 180px repeat;
+}
+.zari[data-tpl="paper"] .plate {
+  position: relative;
+  margin: 18px auto 0;
+  padding: 30px 18px 88px;
+  background: #FFFCF9;
+  box-shadow: 0 18px 46px rgba(74,52,40,.13), inset 0 0 0 1px rgba(176,138,74,.10);
+}
+/* the spray, drawn: a stem from the top corner with leaves and three blossoms */
+.zari[data-tpl="paper"] .plate::before {
+  content: ""; position: absolute; top: -26px; left: -24px; width: 124px; height: 144px; pointer-events: none;
+  background: url("/tpl/paper-floral.svg") center / contain no-repeat;
+}
+/* the envelope: the navy the invitation came out of, along the bottom edge */
+.zari[data-tpl="paper"] .plate::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; pointer-events: none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none' fill='none'><path d='M0 .8 L150 44 L300 .8' stroke='%23C79E5C' stroke-width='1' opacity='.65' vector-effect='non-scaling-stroke'/><path d='M150 44 L144 50 L150 56 L156 50 Z' fill='%23C79E5C' opacity='.8'/></svg>") center top / 100% 100% no-repeat,
+    linear-gradient(180deg, #26334F 0%, #1B2540 100%);
+  border-top: 1px solid rgba(199,158,92,.45);
+}
+/* the monogram: the couple's initials in a hairline ring */
+.zari[data-tpl="paper"] .mono {
+  position: relative;
+  width: 78px; height: 78px; margin: 0 auto 18px;
+  border: 1px solid var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  font-family: 'Amiri', serif; font-size: 25px; line-height: 1; color: var(--gold);
+}
+.zari[data-tpl="paper"] .mono::after {
+  content: ""; position: absolute; inset: 4px; border: 1px solid rgba(176,138,74,.3); border-radius: 50%;
+}
+.zari[data-tpl="paper"] .monoJoin { width: 1px; height: 20px; background: var(--gold); opacity: .55; }
+.zari[data-tpl="paper"] .plate .head { text-align: center; padding-bottom: 4px; }
+.zari[data-tpl="paper"] .plate .head .k { color: var(--gold); letter-spacing: .1em; margin-bottom: 10px; }
+.zari[data-tpl="paper"] .plate .head h1 { font-family: 'Amiri', serif; color: var(--ivory); font-weight: 700; }
+.zari[data-tpl="paper"] .plate .head .u { background: var(--gold); opacity: .55; margin: 14px auto 0; }
+.zari[data-tpl="paper"] .plate .head .dt { color: var(--muted); }
+.zari[data-tpl="paper"] .plate .head .dt b { color: var(--gold); font-weight: 400; }
+.zari[data-tpl="paper"] .plate .guest { margin-top: 22px; text-align: center; }
+.zari[data-tpl="paper"] .plate .guest .to { color: var(--gold); letter-spacing: .14em; }
+.zari[data-tpl="paper"] .plate .guest .nm {
+  font-family: 'Amiri', serif; font-size: 31px; line-height: 1.5; color: var(--ivory); text-shadow: none;
+}
+.zari[data-tpl="paper"] .plate .patch {
+  margin: 20px 8px 0; border-top: 1px solid var(--tpl-rule); border-bottom: 1px solid var(--tpl-rule);
+}
+.zari[data-tpl="paper"] .plate .patch .lbl { background: #FFFCF9; color: var(--gold); }
+.zari[data-tpl="paper"] .plate .patch p { color: var(--ivory); }
+.zari[data-tpl="paper"] .plate .patch p + p { color: var(--muted); }
+/* the wall around the card: ink and gold on blush paper */
+.zari[data-tpl="paper"] .sec .t span { color: #8A6A3A; }
+.zari[data-tpl="paper"] .sec .t i { background-image: repeating-linear-gradient(90deg, rgba(176,138,74,.45) 0 3px, transparent 3px 8px); }
+.zari[data-tpl="paper"] .cd div { border-color: rgba(176,138,74,.38); background: rgba(255,255,255,.55); }
+.zari[data-tpl="paper"] .cd b { color: #6B5330; }
+.zari[data-tpl="paper"] .cd s { color: var(--dim); }
+.zari[data-tpl="paper"] .btn { border-color: rgba(176,138,74,.5); color: #6B5330; }
+.zari[data-tpl="paper"] .pass { background: #F4E7DC; color: #2B2430; }
+.zari[data-tpl="paper"] .pass::before { border-color: rgba(176,138,74,.45); }
+.zari[data-tpl="paper"] .pass .t, .zari[data-tpl="paper"] .pass .note { color: #7A6A55; }
+.zari[data-tpl="paper"] .pass .code { color: #2B2430; }
+.zari[data-tpl="paper"] .pass .tier { color: #5B4517; border-color: rgba(138,106,47,.45); }
+.zari[data-tpl="paper"] .pass .qr { background: #FFFCF9; }
+
+@media (min-width: 1024px) {
+  .zari[data-tpl="paper"] .plate { max-width: 560px; padding: 40px 34px 100px; }
+  .zari[data-tpl="paper"] .plate::before { width: 168px; height: 194px; top: -34px; left: -32px; }
+  .zari[data-tpl="paper"] .plate::after { height: 72px; }
+  .zari[data-tpl="paper"] .mono { width: 92px; height: 92px; font-size: 29px; margin-bottom: 22px; }
+  .zari[data-tpl="paper"] .plate .head h1 { font-size: 46px; }
+  .zari[data-tpl="paper"] .plate .guest .nm { font-size: 40px; }
+}

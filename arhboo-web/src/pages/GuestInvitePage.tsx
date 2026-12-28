@@ -13,6 +13,24 @@ import './zari.css'
 import '../templates/templates.css'
 import { resolveTemplate, BUILTIN_TEMPLATES } from '../templates'
 
+/* the couple's initials for the monogram: «حفل زفاف مريم وفيصل» -> م, ف */
+function coupleInitials(title: string): string[] {
+  const stripped = title
+    .replace(/^(حفل\s+)?(زفاف|خطوبة|عقد\s+قران|قران|فرح|حنة)\s+/u, '')
+    .trim()
+  const letter = (w: string) => (w.match(/[\u0621-\u064A]/u) || [''])[0]
+  const parts = stripped
+    .split(/\s+و(?=[\u0621-\u064A])|\s+and\s+|\s*[&+]\s*/u)
+    .map((x) => x.trim())
+    .filter(Boolean)
+  if (parts.length >= 2) return [letter(parts[0]), letter(parts[1])].filter(Boolean)
+  const words = stripped.split(/\s+/).filter((w) => /[\u0621-\u064A]/.test(w))
+  if (words.length >= 2) return [letter(words[0]), letter(words[1])].filter(Boolean)
+  if (words.length === 1) return [letter(words[0])].filter(Boolean)
+  return []
+}
+
+
 interface GuestInvitePageProps {
   code: string
   events: EventRecord[]
@@ -412,6 +430,7 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
   }
 
   const eventTitle = matchedEvent.title
+  const monogram = coupleInitials(eventTitle)
 
   const tplVars: React.CSSProperties = {
     ...(tpl.vars as React.CSSProperties),
@@ -552,6 +571,19 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
           <div className="colMain">
           <div className="plate">
           <div className="head reveal in">
+            {tpl.layout === 'paper' && (
+              <div className="mono" aria-hidden="true">
+                {monogram.length > 1 ? (
+                  <>
+                    <span>{monogram[0]}</span>
+                    <span className="monoJoin" />
+                    <span>{monogram[1]}</span>
+                  </>
+                ) : (
+                  <span>{monogram[0] ?? '❖'}</span>
+                )}
+              </div>
+            )}
             <p className="k">{tpl.copy.welcome}</p>
             <h1>{eventTitle}</h1>
             <div className="u" />

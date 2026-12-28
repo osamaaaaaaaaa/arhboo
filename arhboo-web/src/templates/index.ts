@@ -1,6 +1,6 @@
 /* Templates: each one is a whole art direction with its own copy, not a recolour. */
 
-export type TemplateLayout = 'stitch' | 'arch' | 'ink' | 'night' | 'marble' | 'marquee' | 'image' | 'custom'
+export type TemplateLayout = 'stitch' | 'arch' | 'ink' | 'night' | 'marble' | 'marquee' | 'paper' | 'image' | 'custom'
 
 export interface TemplateCopy {
   kicker: string
@@ -202,6 +202,36 @@ export const BUILTIN_TEMPLATES: InvitationTemplate[] = [
       rsvpNo: 'مش جاي',
       passLabel: 'بطاقة الدخول',
       footer: 'أرحبوا',
+    },
+  },
+  {
+    id: 'paper',
+    name: 'الورق',
+    blurb: 'ورق بلون الخدّ، زهرة مرسومة على الطرف، وحرفان في ميدالية، ومظروف كحلي. راقي وهادئ.',
+    kind: 'builtin',
+    layout: 'paper',
+    fonts: { display: "'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#FBF2ED',
+      '--ivory': '#2B2430',
+      '--gold': '#B08A4A',
+      '--gold-l': '#C79E5C',
+      '--muted': '#6F6472',
+      '--dim': '#8C8391',
+      '--tpl-rule': 'rgba(176,138,74,.45)',
+      '--navy': '#1E2A4A',
+      '--blush': '#F7DFD9',
+    },
+    copy: {
+      kicker: 'بكل الحب نتشرف بدعوتكم',
+      openHint: 'افتح الدعوة',
+      openSub: 'بكل ود',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، يشرفنا أن تكون معنا في {event}، {date}. التفاصيل ودعوتك على الرابط: {link}',
+      rsvpYes: 'بكل سرور، حاضر',
+      rsvpNo: 'أعتذر مع الشكر',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا · دعوات خاصة',
     },
   },
   {
