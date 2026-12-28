@@ -93,6 +93,7 @@ export const GuestFormPage: React.FC<GuestFormPageProps> = ({
       })
     } catch {
       setError('تعذر إضافة المدعو، يرجى المحاولة مرة أخرى')
+    } finally {
       setSaving(false)
     }
   }

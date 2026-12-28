@@ -92,6 +92,7 @@ export const EventFormPage: React.FC<EventFormPageProps> = ({
       })
     } catch {
       setError('تعذر حفظ المناسبة، يرجى المحاولة مرة أخرى')
+    } finally {
       setSaving(false)
     }
   }

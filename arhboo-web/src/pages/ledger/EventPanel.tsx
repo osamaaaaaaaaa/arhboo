@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Loader2 } from 'lucide-react'
 import type { EventRecord } from '../../types'
 
@@ -56,13 +57,15 @@ export const EventPanel: React.FC<Props> = ({ event, userId, onClose, onSave }) 
         map_url: mapUrl.trim(),
         design_config: event?.design_config || {},
       } as Omit<EventRecord, 'id' | 'created_at'> & { id?: string })
+      onClose()
     } catch {
       setError('مش قادرين نحفظ المناسبة. جرّب تاني.')
+    } finally {
       setSaving(false)
     }
   }
 
-  return (
+  return createPortal(
     <div className="ldg-panel-wrap" dir="rtl">
       <div className="ldg-panel-scrim" onClick={onClose} />
       <form className="ldg-panel" onSubmit={submit}>
@@ -128,6 +131,7 @@ export const EventPanel: React.FC<Props> = ({ event, userId, onClose, onSave }) 
           {saving && <Loader2 className="w-4 h-4 animate-spin" style={{ color: '#7C7770' }} />}
         </div>
       </form>
-    </div>
+    </div>,
+    document.body
   )
 }

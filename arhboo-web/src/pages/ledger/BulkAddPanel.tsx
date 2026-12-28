@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Loader2 } from 'lucide-react'
 import type { EventRecord } from '../../types'
 
@@ -53,7 +54,7 @@ export const BulkAddPanel: React.FC<Props> = ({ events, defaultEventId, onClose,
     }
   }
 
-  return (
+  return createPortal(
     <div className="ldg-panel-wrap" dir="rtl">
       <div className="ldg-panel-scrim" onClick={onClose} />
       <div className="ldg-panel">
@@ -118,6 +119,7 @@ export const BulkAddPanel: React.FC<Props> = ({ events, defaultEventId, onClose,
           {saving && <Loader2 className="w-4 h-4 animate-spin" style={{ color: '#7C7770' }} />}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
