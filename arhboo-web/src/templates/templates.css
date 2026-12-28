@@ -181,30 +181,48 @@
 .zari[data-tplid="foil"] .stitchName .thread,
 .zari[data-tplid="foil"] .evname { filter: drop-shadow(0 1px 1px rgba(255,246,214,.8)); text-shadow: 0 1px 10px rgba(255,246,214,.6); }
 .zari[data-tplid="brush"] .stitchName .thread,
-.zari[data-tplid="brush"] .evname { filter: drop-shadow(0 1px 1px rgba(255,255,255,.75)); }
+.zari[data-tplid="brush"] .evname { filter: drop-shadow(0 1px 3px rgba(0,0,0,.65)); }
 .zari[data-tpl="image"] .evsub { color: var(--muted); }
 
-/* light artwork (stone, brush) needs dark type, not ivory */
-.zari[data-tplid="stone"] .stitchName .thread,
-.zari[data-tplid="brush"] .stitchName .thread { fill: #241F18; }
-.zari[data-tplid="stone"] .evname,
-.zari[data-tplid="brush"] .evname { color: #241F18; }
-.zari[data-tplid="stone"] .kick,
-.zari[data-tplid="brush"] .kick { color: #7A5A22; }
-.zari[data-tplid="stone"] .evsub,
-.zari[data-tplid="brush"] .evsub { color: #4E463B; }
+/* light artwork (stone) needs dark type, not ivory */
+.zari[data-tplid="stone"] .stitchName .thread { fill: #241F18; }
+.zari[data-tplid="stone"] .evname { color: #241F18; }
+.zari[data-tplid="stone"] .kick { color: #7A5A22; }
+.zari[data-tplid="stone"] .evsub { color: #4E463B; }
 .zari[data-tplid="stone"] .brandT,
 .zari[data-tplid="stone"] .tapHint,
-.zari[data-tplid="stone"] .tapHint em,
-.zari[data-tplid="brush"] .brandT,
-.zari[data-tplid="brush"] .tapHint,
-.zari[data-tplid="brush"] .tapHint em { color: #4E463B; }
-.zari[data-tplid="stone"] .frameS,
-.zari[data-tplid="brush"] .frameS { opacity: .4; }
-.zari[data-tplid="stone"] .tapHint em,
-.zari[data-tplid="brush"] .tapHint em { color: #6B6154; }
+.zari[data-tplid="stone"] .tapHint em { color: #4E463B; }
+.zari[data-tplid="stone"] .frameS { opacity: .4; }
+.zari[data-tplid="stone"] .tapHint em { color: #6B6154; }
 
 /* image designs: solid name (no stitch-mask reveal), no hint overlap */
 .zari[data-tpl="image"] .stitchName .thread { mask: none; -webkit-mask: none; font-size: 34px; }
 .zari[data-tpl="image"] .stitchName { height: 92px; }
 .zari[data-tpl="image"][data-tplid] .tapHint { bottom: 0; margin-top: 20px; }
+
+/* each image design gets its own composition, not one layout recoloured */
+.zari[data-tpl="image"] .cover { justify-content: flex-start; }
+.zari[data-tpl="image"] .tapHint { margin-top: auto; }
+
+/* الورد: centred, name high, short rule, hint pinned bottom */
+.zari[data-tplid="floral"] .cover { padding: 12vh 26px 42px; }
+.zari[data-tplid="floral"] .under { width: 64px; margin: 12px auto 0; }
+
+/* الحجر: flush right, editorial, rule on the right edge, hint bottom-left */
+.zari[data-tplid="stone"] .cover { padding: 19vh 40px 42px; }
+.zari[data-tplid="stone"] .kick::before { content: ""; display: block; width: 150px; height: 1px; margin: 0 auto 20px; background: #7A5F3C; opacity: .7; }
+.zari[data-tplid="stone"] .under { width: 150px; margin: 18px auto 0; }
+.zari[data-tplid="stone"] .tapHint { text-align: left; }
+.zari[data-tplid="stone"] .evsub { font-size: 14px; }
+
+/* الذهب: name at the top, full-width gold rule, hint bottom-right */
+.zari[data-tplid="foil"] .cover { padding: 9vh 26px 40px; }
+.zari[data-tplid="foil"] .under { width: 100%; height: 2px; margin: 18px 0 0; background: var(--gold); background-image: none; }
+.zari[data-tplid="foil"] .evname { font-size: 27px; letter-spacing: .01em; }
+.zari[data-tplid="foil"] .tapHint { text-align: right; }
+
+/* القاعة: photograph, type sits on the lower band, flush left */
+.zari[data-tplid="brush"] .cover { padding: 0 32px 46px; }
+.zari[data-tplid="brush"] .nameWrap { margin-top: auto; text-align: left; }
+.zari[data-tplid="brush"] .under { width: 120px; margin: 16px auto 0 0; }
+.zari[data-tplid="brush"] .tapHint { text-align: left; }

@@ -538,7 +538,7 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
               className="tapHint"
               style={
                 tpl.layout === 'image'
-                  ? { position: 'relative', bottom: 'auto', marginTop: '24px' }
+                  ? { position: 'relative', bottom: 'auto' }
                   : undefined
               }
             >
