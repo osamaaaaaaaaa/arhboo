@@ -257,3 +257,35 @@
   .zari[data-tplid="brush"] .nameWrap { padding: 0; margin-left: 0; }
   .zari[data-tplid="brush"] .evsub { margin-top: 12px; }
 }
+
+/* pass: the entry number takes the paper tone on a dark pass, deep ink on a light one */
+.zari[data-tpl="arch"] .pass,
+.zari[data-tpl="ink"] .pass,
+.zari[data-tpl="marble"] .pass,
+.zari[data-tplid="stone"] .pass,
+.zari[data-tplid="foil"] .pass { color: #FAF4EC; }
+.zari[data-tpl="arch"] .pass .t,
+.zari[data-tpl="ink"] .pass .t,
+.zari[data-tpl="marble"] .pass .t,
+.zari[data-tplid="stone"] .pass .t,
+.zari[data-tplid="foil"] .pass .t { color: rgba(250,244,236,.74); }
+.zari[data-tpl="arch"] .pass .code,
+.zari[data-tpl="ink"] .pass .code,
+.zari[data-tpl="marble"] .pass .code,
+.zari[data-tplid="stone"] .pass .code,
+.zari[data-tplid="foil"] .pass .code { color: #FAF4EC; }
+.zari[data-tpl="arch"] .pass .note,
+.zari[data-tpl="ink"] .pass .note,
+.zari[data-tpl="marble"] .pass .note,
+.zari[data-tplid="stone"] .pass .note,
+.zari[data-tplid="foil"] .pass .note { color: rgba(250,244,236,.74); }
+.zari[data-tpl="arch"] .pass .tier,
+.zari[data-tpl="ink"] .pass .tier,
+.zari[data-tpl="marble"] .pass .tier,
+.zari[data-tplid="stone"] .pass .tier,
+.zari[data-tplid="foil"] .pass .tier { color: #F2CA74; border-color: rgba(242,202,116,.5); }
+.zari[data-tpl="arch"] .pass::before,
+.zari[data-tpl="ink"] .pass::before,
+.zari[data-tpl="marble"] .pass::before,
+.zari[data-tplid="stone"] .pass::before,
+.zari[data-tplid="foil"] .pass::before { border-color: rgba(250,244,236,.34); }
