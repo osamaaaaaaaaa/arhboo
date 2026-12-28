@@ -311,6 +311,7 @@
 .tpl-custom-preview { max-width: 340px; margin: 6px 0 4px; }
 .tpl-message { border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 18px; }
 .tpl-msg-bubble { margin: 12px 0 10px; max-width: 54ch; background: var(--paper); color: var(--ink); border-radius: 14px 14px 14px 4px; padding: 13px 16px; font-size: 13px; line-height: 1.95; }
+.tpl-link { unicode-bidi: isolate; direction: ltr; }
 .tpl-message .tpl-wording { margin-top: 10px; }
 @media (max-width: 900px) {
   .tpl-grid { grid-template-columns: 1fr; }

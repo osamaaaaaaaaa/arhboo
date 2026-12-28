@@ -55,7 +55,7 @@ const Mini: React.FC<{ tpl: InvitationTemplate; active: boolean; onPick: () => v
     <div className="tpl-body">
       <h3>{tpl.name}</h3>
       <p>{tpl.blurb}</p>
-      <p className="tpl-msg">{previewMessage(tpl, ex)}</p>
+      <p className="tpl-msg"><MessageText text={previewMessage(tpl, ex)} link={ex.link} /></p>
       <div className="tpl-actions">
         <button type="button" className="ldg-primary" onClick={onPick}>
           {active ? 'مختار' : 'اختر'}
@@ -237,7 +237,7 @@ export const TemplateLibrary: React.FC<Props> = ({
             {msgOpen ? 'إغلاق' : 'عدّل الصياغة'}
           </button>
         </div>
-        <p className="tpl-msg-bubble">{msgExample}</p>
+        <p className="tpl-msg-bubble"><MessageText text={msgExample} link={example.link} /></p>
         <p className="ldg-note">دي الرسالة اللي بتوصل للضيف، باسمه واسم المناسبة والتاريخ والرابط.</p>
         {msgOpen && (
           <>
@@ -265,8 +265,26 @@ const SAMPLE: ExampleMessage = {
 
 export const DEFAULT_EXAMPLE = SAMPLE
 
-function previewMessage(tpl: { copy: { inviteMessage: string } }, ex: ExampleMessage = SAMPLE) {
-  return tpl.copy.inviteMessage
+const MessageText: React.FC<{ text: string; link: string }> = ({ text, link }) => {
+  if (!link || !text.includes(link)) return <>{text}</>
+  const parts = text.split(link)
+  return (
+    <>
+      {parts.map((part, i) => (
+        <React.Fragment key={i}>
+          {part}
+          {i < parts.length - 1 && (
+            <bdi dir="ltr" className="tpl-link">
+              {link}
+            </bdi>
+          )}
+        </React.Fragment>
+      ))}
+    </>
+  )
+}
+
+function previewMessage(tpl: { copy: { inviteMessage: string } }, ex: ExampleMessage = SAMPLE) {  return tpl.copy.inviteMessage
     .replace(/\{name\}/g, ex.guest)
     .replace(/\{event\}/g, ex.event)
     .replace(/\{date\}/g, ex.date)
