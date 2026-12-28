@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { backendClient } from './lib/backend'
 import { buildInviteUrl, mapEventGuestRow } from './lib/formatters'
@@ -13,19 +12,56 @@ import type {
   UserProfile,
   UserRole,
 } from './types'
-import { LoginGate } from './components/LoginGate'
-import { Sidebar } from './components/Sidebar'
 import { ToastContainer, type ToastItem } from './components/ui/Toast'
-import { Overview as LedgerOverview } from './pages/ledger/Overview'
-import { EventsPage } from './pages/EventsPage'
-import { EventDetail } from './pages/ledger/EventDetail'
-import { Door } from './pages/ledger/Door'
-import { GuestsPage } from './pages/GuestsPage'
-import { GuestFormPage } from './pages/GuestFormPage'
-import { StudioPage } from './pages/StudioPage'
-import { PlansPage } from './pages/PlansPage'
-import { GuestInvitePage } from './pages/GuestInvitePage'
-import { LandingPage } from './pages/LandingPage'
+
+// Route-level code splitting: a guest opening an invite, a landing visitor,
+// and a signed-in host each download only the screens they actually use
+// (the door scanner's jsqr, for example, ships only with the Door chunk).
+const Sidebar = lazy(() =>
+  import('./components/Sidebar').then((m) => ({ default: m.Sidebar }))
+)
+const LoginGate = lazy(() =>
+  import('./components/LoginGate').then((m) => ({ default: m.LoginGate }))
+)
+const LedgerOverview = lazy(() =>
+  import('./pages/ledger/Overview').then((m) => ({ default: m.Overview }))
+)
+const EventsPage = lazy(() =>
+  import('./pages/EventsPage').then((m) => ({ default: m.EventsPage }))
+)
+const EventDetail = lazy(() =>
+  import('./pages/ledger/EventDetail').then((m) => ({ default: m.EventDetail }))
+)
+const Door = lazy(() =>
+  import('./pages/ledger/Door').then((m) => ({ default: m.Door }))
+)
+const GuestsPage = lazy(() =>
+  import('./pages/GuestsPage').then((m) => ({ default: m.GuestsPage }))
+)
+const GuestFormPage = lazy(() =>
+  import('./pages/GuestFormPage').then((m) => ({ default: m.GuestFormPage }))
+)
+const StudioPage = lazy(() =>
+  import('./pages/StudioPage').then((m) => ({ default: m.StudioPage }))
+)
+const PlansPage = lazy(() =>
+  import('./pages/PlansPage').then((m) => ({ default: m.PlansPage }))
+)
+const GuestInvitePage = lazy(() =>
+  import('./pages/GuestInvitePage').then((m) => ({ default: m.GuestInvitePage }))
+)
+const LandingPage = lazy(() =>
+  import('./pages/LandingPage').then((m) => ({ default: m.LandingPage }))
+)
+
+const RouteFallback = () => (
+  <div className="min-h-[40vh] flex items-center justify-center" role="status">
+    <div className="flex items-center gap-2.5 text-sm text-[#C4BAA9]">
+      <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+      <span>جاري التحميل...</span>
+    </div>
+  </div>
+)
 
 const ALLOWED_ROLES: UserRole[] = [
   'super_admin',
@@ -494,16 +530,18 @@ export function App() {
   // Public Guest Invitation Experience
   if (route.name === 'invite') {
     return (
-      <GuestInvitePage
+      <Suspense fallback={<RouteFallback />}>
+        <GuestInvitePage
         code={route.code}
         events={events}
         guests={guests}
         isAuthenticated={Boolean(user)}
-        onBackToDashboard={() => {
-          window.history.replaceState({}, '', '/')
-          setRoute({ name: 'overview' })
-        }}
-      />
+          onBackToDashboard={() => {
+            window.history.replaceState({}, '', '/')
+            setRoute({ name: 'overview' })
+          }}
+        />
+      </Suspense>
     )
   }
 
@@ -521,17 +559,21 @@ export function App() {
   if (!user) {
     if (showLoginScreen) {
       return (
-        <LoginGate
-          authError={authError}
-          onBackHome={() => setShowLoginScreen(false)}
-        />
+        <Suspense fallback={<RouteFallback />}>
+          <LoginGate
+            authError={authError}
+            onBackHome={() => setShowLoginScreen(false)}
+          />
+        </Suspense>
       )
     }
     return (
-      <LandingPage
-        plans={plans}
-        onOpenLogin={() => setShowLoginScreen(true)}
-      />
+      <Suspense fallback={<RouteFallback />}>
+        <LandingPage
+          plans={plans}
+          onOpenLogin={() => setShowLoginScreen(true)}
+        />
+      </Suspense>
     )
   }
 
@@ -571,6 +613,7 @@ export function App() {
   return (
     <div className="ldg">
       <div className="hidden md:flex">
+        <Suspense fallback={null}>
         <Sidebar
           route={route}
           onNavigate={navigate}
@@ -581,6 +624,7 @@ export function App() {
           eventsCount={events.length}
           guestsCount={guests.length}
         />
+        </Suspense>
       </div>
 
       {mobileNavOpen && (
@@ -590,6 +634,7 @@ export function App() {
             onClick={() => setMobileNavOpen(false)}
           />
           <div className="relative z-10 flex">
+            <Suspense fallback={null}>
             <Sidebar
               route={route}
               onNavigate={navigate}
@@ -600,6 +645,7 @@ export function App() {
               eventsCount={events.length}
               guestsCount={guests.length}
             />
+            </Suspense>
           </div>
         </div>
       )}
@@ -656,14 +702,11 @@ export function App() {
               <span>جاري تحميل بيانات المناسبات...</span>
             </div>
           ) : (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={route.name + ('eventId' in route ? route.eventId : '')}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              >
+            <div
+              key={route.name + ('eventId' in route ? route.eventId : '')}
+              className="animate-fade-up"
+            >
+                <Suspense fallback={<RouteFallback />}>
                 {route.name === 'overview' && (
                   <LedgerOverview events={events} guests={guests} onNavigate={navigate} />
                 )}
@@ -746,8 +789,8 @@ export function App() {
                     onSubscribe={handleSubscribePlan}
                   />
                 )}
-              </motion.div>
-            </AnimatePresence>
+              </Suspense>
+            </div>
           )}
         </main>
       </div>
