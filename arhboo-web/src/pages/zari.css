@@ -1,0 +1,492 @@
+/* «الزري» — the embroidered invitation. Scoped to .zari so the dashboard is untouched. */
+.zari {
+  --ink: #09090B;
+  --cloth: #0B0B0A;
+  --cloth2: #121110;
+  --gold: #D4A553;
+  --gold-l: #F2CA74;
+  --gold-d: #C8963E;
+  --gold-ink: #8A6A2F;
+  --ivory: #FAF4EC;
+  --muted: #A89F91;
+  --dim: #7E766B;
+  --thread: rgba(212, 165, 83, .55);
+  background: #050505;
+  min-height: 100vh;
+  color: var(--ivory);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.zari * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+.zari:not(.opened) { height: 100dvh; overflow: hidden; }
+.zari .sheet {
+  position: relative; margin: 0 auto; max-width: 390px; background: var(--cloth);
+  overflow: hidden; padding-bottom: 6px;
+}
+.zari .sheet::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.020) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px);
+}
+.zari .grain {
+  position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.65'/></svg>");
+}
+.zari .stitch { height: 1px; background-image: repeating-linear-gradient(90deg, var(--thread) 0 4px, transparent 4px 9px); }
+
+/* ---------- cover ---------- */
+.zari .cover {
+  position: relative; height: 100svh; height: 100dvh; min-height: 640px; z-index: 2; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px;
+  padding: 0 24px 40px;
+}
+.zari .cover .halo { position: absolute; inset: 0; background: radial-gradient(58% 34% at 50% 40%, rgba(242,202,116,.10), transparent 72%); }
+.zari .frameS { position: absolute; inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); }
+.zari .brandT { position: absolute; top: 44px; left: 0; right: 0; text-align: center; font-size: 9.5px; color: var(--dim); }
+.zari .medallion { width: 108px; height: 108px; flex: 0 0 auto; opacity: .95; }
+.zari .nameWrap { position: relative; width: 100%; text-align: center; z-index: 3; }
+.zari .kick { font-size: 10px; color: var(--gold); margin: 0 0 2px; }
+.zari .stitchName { width: 300px; height: 84px; display: block; margin: 0 auto; overflow: visible; }
+.zari .stitchName .ghost {
+  font-family: 'Aref Ruqaa', 'Amiri', serif; font-size: 40px; fill: var(--ivory); fill-opacity: .26;
+  animation: zari-fill 3.2s ease forwards;
+}
+@keyframes zari-fill { 0%, 42% { fill-opacity: .22 } 100% { fill-opacity: 1; } }
+.zari .stitchName .thread {
+  font-family: 'Aref Ruqaa', 'Amiri', serif; font-size: 40px; fill: none;
+  stroke: var(--gold-l); stroke-width: 1.35; stroke-dasharray: 4.2 3.2; stroke-linejoin: round;
+  paint-order: stroke;
+}
+.zari .stitchName .maskText {
+  font-family: 'Aref Ruqaa', 'Amiri', serif; font-size: 40px; fill: none; stroke: #fff;
+  stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: var(--len, 900); stroke-dashoffset: var(--len, 900);
+  animation: zari-sew 3.6s cubic-bezier(.5, 0, .5, 1) forwards;
+}
+@keyframes zari-sew { to { stroke-dashoffset: 0; } }
+.zari .under { width: 120px; height: 1px; margin: 2px auto 16px; background-image: repeating-linear-gradient(90deg, var(--thread) 0 4px, transparent 4px 9px); }
+.zari .evname { font-family: 'Amiri', serif; font-size: 25px; color: var(--gold-l); margin: 0; line-height: 1.7; }
+.zari .evsub { font-size: 9.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.9; }
+.zari .threadSvg { position: absolute; left: 50%; top: 0; width: 390px; height: 844px; transform: translateX(-50%); z-index: 1; pointer-events: none; opacity: .85; }
+.zari .threadSvg path:first-child { stroke: var(--gold); stroke-width: 1; fill: none; stroke-dasharray: 6 5; stroke-dashoffset: 900; animation: zari-pull 4s ease-out forwards .2s; }
+.zari .threadSvg path:nth-child(2), .zari .threadSvg circle { opacity: 0; animation: zari-fadein 1s ease forwards 3.4s; }
+@keyframes zari-fadein { to { opacity: 1; } }
+@keyframes zari-pull { to { stroke-dashoffset: 0; } }
+.zari .tapHint { position: absolute; bottom: 34px; left: 0; right: 0; text-align: center; font-size: 9.5px; color: var(--dim); z-index: 4; }
+.zari .tapHint em { font-style: normal; display: block; font-size: 8.5px; color: #5b544c; margin-top: 6px; }
+.zari .coverBtn { position: absolute; inset: 0; width: 100%; background: transparent; border: 0; cursor: pointer; z-index: 3; }
+.zari .coverBtn:focus-visible { outline: 1px dashed rgba(242,202,116,.6); outline-offset: -26px; }
+
+/* cover opening */
+.zari .cover { transition: opacity .55s ease, transform .55s ease; }
+.zari .cover.open { opacity: 0; transform: translateY(-8px) scale(.995); pointer-events: none; }
+.zari .cover.open .threadSvg { opacity: 0; transition: opacity .3s ease; }
+
+/* ---------- body ---------- */
+.zari main { position: relative; z-index: 2; padding: 44px 26px 40px; }
+.zari .head { text-align: center; padding-bottom: 22px; }
+.zari .head .k { font-size: 9.5px; color: var(--gold); margin: 0 0 10px; }
+.zari .head h1 { font-family: 'Amiri', serif; font-weight: 700; font-size: 37px; line-height: 1.35; margin: 0; color: var(--ivory); }
+.zari .head .u { width: 78px; height: 1px; margin: 14px auto 0; background-image: repeating-linear-gradient(90deg, var(--thread) 0 4px, transparent 4px 9px); }
+.zari .head .dt { font-family: 'Amiri', serif; font-size: 14px; color: var(--muted); margin: 14px 0 0; line-height: 1.9; }
+.zari .head .dt b { color: var(--gold-l); font-weight: 400; }
+
+.zari .patch { position: relative; border-top: 1px solid rgba(212,165,83,.28); border-bottom: 1px solid rgba(212,165,83,.28); padding: 18px 14px; margin-top: 22px; }
+.zari .patch .lbl { position: absolute; top: -8px; right: 50%; transform: translateX(50%); background: var(--cloth); padding: 0 10px; font-size: 9px; color: var(--gold); }
+.zari .patch p { margin: 0; font-family: 'Amiri', serif; font-size: 15px; line-height: 1.9; color: var(--ivory); text-align: center; }
+.zari .patch p + p { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+
+.zari .guest { margin-top: 26px; text-align: center; }
+.zari .guest .to { font-size: 9px; color: var(--dim); margin: 0 0 4px; }
+.zari .guest .nm { font-family: 'Aref Ruqaa', serif; font-size: 27px; color: var(--gold-l); margin: 0; line-height: 1.6; }
+
+.zari .sec { margin-top: 34px; }
+.zari .sec .t { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+.zari .sec .t span { font-size: 9.5px; color: var(--gold); white-space: nowrap; }
+.zari .sec .t i { flex: 1; height: 1px; background-image: repeating-linear-gradient(90deg, rgba(212,165,83,.35) 0 3px, transparent 3px 8px); }
+
+.zari .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.zari .cd div { border: 1px dashed rgba(212,165,83,.32); padding: 11px 4px 9px; text-align: center; }
+.zari .cd b { display: block; font-family: 'Amiri', serif; font-size: 24px; font-weight: 400; color: var(--gold-l); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.zari .cd s { display: block; text-decoration: none; font-size: 8.5px; color: var(--dim); margin-top: 5px; }
+
+.zari .btn { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; height: 42px; padding: 0 18px; background: transparent; border: 1px solid rgba(242,202,116,.45); color: var(--gold-l); font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 11px; cursor: pointer; }
+.zari .btn svg { width: 12px; height: 12px; }
+.zari .btnRow { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.zari .rsvp { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.zari .rsvp button { height: 50px; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12.5px; cursor: pointer; }
+.zari .rsvp button:disabled { opacity: .6; cursor: default; }
+.zari .yes { background: linear-gradient(180deg, #F2CA74, #D4A553); border: 1px solid #F2CA74; color: #161007; font-weight: 600; box-shadow: 0 6px 18px rgba(212,165,83,.16), inset 0 1px 0 rgba(255,255,255,.5); }
+.zari .yes.on { outline: 1px solid #FAF4EC; outline-offset: 2px; }
+.zari .no { background: transparent; border: 1px solid rgba(212,165,83,.35); color: var(--muted); }
+.zari .no.on { border-color: #FAF4EC; color: var(--ivory); }
+.zari .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; border: 1px solid rgba(212,165,83,.18); padding: 9px 13px; }
+.zari .row span { font-size: 10.5px; color: var(--muted); }
+.zari .step { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 0 0 auto; }
+.zari .step button { width: 25px; height: 25px; border: 1px solid rgba(212,165,83,.35); background: transparent; color: var(--gold); font-size: 14px; cursor: pointer; }
+.zari .step button:disabled { opacity: .35; }
+.zari .step b { font-family: 'Amiri', serif; font-size: 15px; color: var(--ivory); min-width: 12px; text-align: center; font-weight: 400; }
+.zari .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.zari .chips button { padding: 10px 6px; font-size: 10px; font-family: 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; background: transparent; border: 1px solid rgba(212,165,83,.16); color: var(--muted); }
+.zari .chips button[aria-pressed="true"] { border-color: rgba(242,202,116,.65); color: var(--gold-l); background: rgba(242,202,116,.05); }
+.zari .feedback { margin: 10px 0 0; font-size: 10.5px; text-align: center; }
+.zari .feedback.ok { color: #8FD3AE; }
+.zari .feedback.err { color: #F08C7B; }
+.zari .feedback.saved { color: var(--gold); }
+
+.zari .pass { position: relative; margin-top: 34px; background: var(--ivory); color: #191307; padding: 14px; display: grid; grid-template-columns: 1fr 104px; gap: 12px; align-items: center; }
+.zari .pass::before { content: ""; position: absolute; inset: 5px; border: 1px dashed rgba(138,106,47,.5); pointer-events: none; }
+.zari .pass .t { font-size: 8.5px; color: #7a6a4a; margin: 0 0 5px; }
+.zari .pass .code { font-size: 13px; font-weight: 600; letter-spacing: .16em; margin: 0; direction: ltr; text-align: right; color: #191307; }
+.zari .pass .tier { display: inline-block; margin-top: 8px; padding: 2px 7px; font-size: 8.5px; color: #5b4517; border: 1px solid rgba(138,106,47,.45); }
+.zari .pass .note { font-size: 8.5px; color: #7a6a4a; margin: 9px 0 0; line-height: 1.8; }
+.zari .pass .qr { width: 104px; height: 104px; display: block; background: #FAF4EC; }
+.zari .pass .qr svg { width: 100%; height: 100%; display: block; }
+
+.zari .wall .field { display: flex; gap: 7px; }
+.zari .wall input { flex: 1; min-width: 0; height: 42px; background: transparent; border: 1px dashed rgba(212,165,83,.28); color: var(--ivory); font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 11px; padding: 0 11px; outline: none; }
+.zari .wall input::placeholder { color: var(--dim); }
+.zari .wall .send { width: 62px; height: 42px; border: 1px dashed rgba(242,202,116,.5); background: rgba(242,202,116,.06); color: var(--gold-l); font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 10.5px; cursor: pointer; }
+.zari .wall .send:disabled { opacity: .45; }
+.zari .wish { padding: 15px 0 13px; border-bottom: 1px dashed rgba(212,165,83,.16); }
+.zari .wish:first-of-type { border-top: 1px dashed rgba(212,165,83,.16); margin-top: 16px; }
+.zari .wish p { margin: 0; font-family: 'Amiri', serif; font-size: 14px; line-height: 1.9; color: rgba(250,244,236,.9); }
+.zari .wish span { display: block; margin-top: 6px; font-size: 9px; color: var(--gold); }
+
+.zari footer { margin-top: 32px; text-align: center; }
+.zari footer .x { font-size: 8px; color: var(--gold); margin-bottom: 14px; }
+.zari footer p { font-family: 'Amiri', serif; font-size: 12.5px; color: var(--muted); line-height: 2; margin: 0 0 12px; }
+.zari footer .sig { font-family: 'Aref Ruqaa', serif; font-size: 16px; color: var(--gold-l); }
+.zari footer .bz { font-size: 8.5px; color: #5b544c; margin-top: 10px; }
+
+/* ---------- section reveal (compositor only) ----------
+   Hidden only once JS has armed it, so a failure or a cold, slow paint still
+   shows the invitation instead of a blank page. */
+.zari .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .zari.armed .reveal { opacity: 0; transform: translateY(10px); }
+  .zari.armed .reveal.in { opacity: 1; transform: none; transition: opacity .45s ease, transform .45s ease; }
+}
+
+/* ---------- not available ---------- */
+.zari .missing { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 40px 28px; }
+.zari .missing h1 { font-family: 'Amiri', serif; font-size: 24px; margin: 0; color: var(--ivory); }
+.zari .missing p { font-size: 11px; color: var(--muted); line-height: 1.9; margin: 0; }
+.zari .missing button { margin-top: 6px; height: 40px; padding: 0 18px; background: transparent; border: 1px solid rgba(212,165,83,.35); color: var(--ivory); font-size: 11px; cursor: pointer; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .zari .stitchName .maskText { animation: none; stroke-dashoffset: 0; }
+  .zari .threadSvg path:first-child { animation: none; stroke-dashoffset: 0; }
+  .zari .threadSvg path:nth-child(2), .zari .threadSvg circle { animation: none; opacity: 1; }
+  .zari .cover, .zari .reveal { transition: none; }
+  .zari .reveal { opacity: 1; transform: none; }
+  .zari .cover.open { opacity: 0; }
+}
+
+/* ---------- desktop ----------
+   The phone build stays exactly as it is: the column wrappers are
+   display:contents below 1024px, so the flow is unchanged. Above it the
+   sheet becomes one wide card resting on the dark surface and the content
+   splits into two columns joined by a stitched seam. */
+.zari .colMain, .zari .colSide { display: contents; }
+.zari .threadWide { display: none; }
+
+@media (min-width: 1024px) {
+  .zari {
+    background:
+      radial-gradient(90% 60% at 50% -10%, #0D0C0B 0%, #060606 62%, #050505 100%);
+  }
+  .zari .sheet {
+    max-width: 1320px; margin: 0 auto;
+    border-left: 1px solid rgba(212,165,83,.12);
+    border-right: 1px solid rgba(212,165,83,.12);
+    box-shadow: 0 30px 120px rgba(0,0,0,.55);
+  }
+  .zari .frameS { inset: 26px; width: calc(100% - 52px); height: calc(100% - 52px); }
+
+  /* cover */
+  .zari .cover { min-height: 720px; gap: 40px; }
+  .zari .brandT { top: 42px; font-size: 11px; letter-spacing: .04em; }
+  .zari .medallion { width: 152px; height: 152px; }
+  .zari .kick { font-size: 12px; letter-spacing: .04em; }
+  .zari .stitchName { width: 540px; height: 152px; }
+  .zari .evname { font-size: 36px; }
+  .zari .evsub { font-size: 12px; margin-top: 12px; }
+  .zari .tapHint { bottom: 40px; font-size: 11px; }
+  .zari .tapHint em { font-size: 10px; }
+  .zari .threadSvg { display: none; }
+  .zari .threadWide { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: .9; }
+  .zari .threadWide .w1 { stroke: var(--gold); stroke-width: 1; stroke-dasharray: 6 5; stroke-dashoffset: 1400; animation: zari-pull 4.4s ease-out forwards .2s; }
+  .zari .threadWide .w2, .zari .threadWide .w3 { opacity: 0; animation: zari-fadein 1s ease forwards 4.2s; }
+
+  /* two columns */
+  .zari main {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px;
+    max-width: 1160px; margin: 0 auto; padding: 60px 56px 52px; align-items: start;
+  }
+  .zari .colMain, .zari .colSide { display: block; }
+  .zari .colSide { border-right: 1px dashed rgba(212,165,83,.16); padding-right: 60px; }
+  .zari .wall, .zari footer { grid-column: 1 / -1; }
+
+  /* column A - the name and the event */
+  .zari .head { text-align: right; padding-bottom: 6px; }
+  .zari .head .k { font-size: 10.5px; }
+  .zari .head h1 { font-size: 46px; line-height: 1.3; }
+  .zari .head .u { margin: 16px 0 0; width: 96px; }
+  .zari .head .dt { font-size: 15px; margin-top: 16px; }
+  .zari .guest { text-align: right; margin-top: 26px; }
+  .zari .guest .to { font-size: 10px; }
+  .zari .guest .nm { font-size: 54px; line-height: 1.5; }
+  .zari .patch { margin-top: 30px; padding: 22px 18px; }
+  .zari .patch .lbl { right: 0; transform: none; font-size: 10px; }
+  .zari .patch p { text-align: right; font-size: 17px; }
+  .zari .patch p + p { font-size: 13.5px; }
+
+  /* column B - the mechanics */
+  .zari .sec { margin-top: 0; }
+  .zari .sec + .sec { margin-top: 34px; }
+  .zari .sec .t span { font-size: 10.5px; }
+  .zari .cd { gap: 10px; }
+  .zari .cd div { padding: 15px 6px 12px; }
+  .zari .cd b { font-size: 30px; }
+  .zari .cd s { font-size: 9.5px; }
+  .zari .btnRow { justify-content: flex-start; margin-top: 16px; }
+  .zari .btn { height: 46px; font-size: 11.5px; }
+  .zari .rsvp button { height: 54px; font-size: 13px; }
+  .zari .row { padding: 12px 16px; }
+  .zari .row span { font-size: 11.5px; }
+  .zari .chips button { padding: 12px 8px; font-size: 11px; }
+  .zari .pass { margin-top: 34px; padding: 18px; grid-template-columns: 1fr 132px; gap: 16px; }
+  .zari .pass .qr { width: 132px; height: 132px; }
+  .zari .pass .code { font-size: 15px; }
+  .zari .pass .note { font-size: 9.5px; }
+
+  /* the name block sits centred against the taller mechanics column */
+  .zari .colMain { align-self: center; }
+  .zari .wall { width: 100%; max-width: 780px; margin: 54px auto 0; }
+  .zari footer { width: 100%; max-width: 780px; margin: 40px auto 0; padding-bottom: 8px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .zari main { column-gap: 44px; padding: 48px 40px 44px; max-width: 1000px; }
+  .zari .colSide { padding-right: 40px; }
+  .zari .head h1 { font-size: 38px; }
+  .zari .guest .nm { font-size: 44px; }
+  .zari .stitchName { width: 430px; height: 122px; }
+  .zari .medallion { width: 120px; height: 120px; }
+  .zari .evname { font-size: 30px; }
+  .zari .cd b { font-size: 25px; }
+  .zari .pass { grid-template-columns: 1fr 112px; }
+  .zari .pass .qr { width: 112px; height: 112px; }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .zari .threadWide .w1 { animation: none; stroke-dashoffset: 0; }
+  .zari .threadWide .w2, .zari .threadWide .w3 { animation: none; opacity: 1; }
+}
+
+@media (min-width: 1600px) {
+  .zari .sheet { max-width: 1560px; }
+  .zari main { max-width: 1420px; column-gap: 84px; padding: 72px 64px 60px; }
+  .zari .colSide { padding-right: 76px; }
+  .zari .head h1 { font-size: 54px; }
+  .zari .guest .nm { font-size: 66px; }
+  .zari .stitchName { width: 640px; height: 180px; }
+  .zari .medallion { width: 176px; height: 176px; }
+  .zari .evname { font-size: 42px; }
+  .zari .evsub { font-size: 13px; }
+  .zari .cd b { font-size: 34px; }
+  .zari .cd div { padding: 18px 6px 14px; }
+  .zari .pass { grid-template-columns: 1fr 150px; }
+  .zari .pass .qr { width: 150px; height: 150px; }
+  .zari .patch p { font-size: 19px; }
+}
+
+/* ================= craft pass =================
+   One entrance timeline, scroll-linked arrivals, restrained texture,
+   mechanical micro-interactions. Everything animates transform/opacity
+   only; nothing here triggers layout. */
+
+/* ---- texture: slow light in the cloth, gold dust drifting ---- */
+.zari .sheet::after {
+  content: ""; position: absolute; inset: -25%; z-index: 0; pointer-events: none;
+  background: radial-gradient(38% 28% at 32% 18%, rgba(242,202,116,.055), transparent 72%);
+  animation: zari-breathe 26s ease-in-out infinite alternate;
+}
+@keyframes zari-breathe {
+  from { transform: translate3d(-2%, -1.5%, 0) }
+  to { transform: translate3d(3%, 2.5%, 0) }
+}
+.zari .dust { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.zari .dust i {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: var(--gold-l); opacity: 0; will-change: transform, opacity;
+  animation: zari-drift linear infinite;
+}
+.zari .dust i:nth-child(1) { left: 9%;  top: 82%; animation-duration: 27s; animation-delay: 0s }
+.zari .dust i:nth-child(2) { left: 24%; top: 92%; animation-duration: 34s; animation-delay: 5s }
+.zari .dust i:nth-child(3) { left: 41%; top: 88%; animation-duration: 30s; animation-delay: 11s }
+.zari .dust i:nth-child(4) { left: 63%; top: 95%; animation-duration: 38s; animation-delay: 3s }
+.zari .dust i:nth-child(5) { left: 78%; top: 84%; animation-duration: 31s; animation-delay: 14s }
+.zari .dust i:nth-child(6) { left: 91%; top: 90%; animation-duration: 36s; animation-delay: 8s }
+@keyframes zari-drift {
+  0%   { transform: translate3d(0, 30px, 0) scale(.7); opacity: 0 }
+  14%  { opacity: .45 }
+  70%  { opacity: .3 }
+  100% { transform: translate3d(18px, -78vh, 0) scale(1.15); opacity: 0 }
+}
+
+/* ---- cover: one timeline, the stitch is the beat ---- */
+.zari .medallion { animation: zari-medal 1.1s cubic-bezier(.2,.7,.2,1) both }
+@keyframes zari-medal {
+  from { opacity: 0; transform: scale(.86) rotate(-6deg) }
+  to   { opacity: .95; transform: none }
+}
+.zari .kick { animation: zari-rise .9s cubic-bezier(.2,.7,.2,1) both .18s }
+.zari .under { animation: zari-line .8s ease both 2.55s }
+.zari .evname { animation: zari-settle .95s cubic-bezier(.2,.7,.2,1) both 2.7s }
+.zari .evsub { animation: zari-rise .9s cubic-bezier(.2,.7,.2,1) both 3.05s }
+.zari .tapHint { animation: zari-rise 1s ease both 3.5s }
+@keyframes zari-rise { from { opacity: 0; transform: translate3d(0, 12px, 0) } to { opacity: 1; transform: none } }
+@keyframes zari-settle { from { opacity: 0; letter-spacing: .05em } to { opacity: 1; letter-spacing: normal } }
+@keyframes zari-line { from { transform: scaleX(0); opacity: 0 } to { transform: scaleX(1); opacity: 1 } }
+
+/* ---- body: the sections that are already on screen enter in sequence ---- */
+.zari.opened .head { animation: zari-rise .85s cubic-bezier(.2,.7,.2,1) both .05s }
+.zari.opened .guest { animation: zari-rise .85s cubic-bezier(.2,.7,.2,1) both .2s }
+.zari.opened .patch { animation: zari-rise .85s cubic-bezier(.2,.7,.2,1) both .34s }
+
+/* ---- scroll: every section arrives tied to its own position ---- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .zari.armed .reveal {
+      animation: zari-view linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 30%;
+    }
+    .zari.armed .pass {
+      animation: zari-pass linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .zari.armed .wall .wish { animation: zari-view linear both; animation-timeline: view(); animation-range: entry 10% cover 26%; }
+  }
+}
+@keyframes zari-view {
+  from { opacity: .12; transform: translate3d(0, 24px, 0) }
+  to   { opacity: 1; transform: none }
+}
+@keyframes zari-pass {
+  from { opacity: .15; transform: translate3d(0, 44px, 0) scale(.982); box-shadow: 0 0 0 rgba(0,0,0,0) }
+  60%  { box-shadow: 0 14px 30px rgba(0,0,0,.35) }
+  to   { opacity: 1; transform: none; box-shadow: 0 20px 46px rgba(0,0,0,.5) }
+}
+.zari .pass .code { transition: letter-spacing .5s ease }
+
+/* ---- micro-interactions ---- */
+.zari button, .zari .btn, .zari input {
+  transition: transform .12s cubic-bezier(.2,.7,.2,1), border-color .2s ease,
+              background-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.zari button:active:not(:disabled), .zari .btn:active { transform: translateY(1px) scale(.994) }
+.zari button:focus-visible, .zari .btn:focus-visible, .zari input:focus-visible {
+  outline: 1px dashed rgba(242,202,116,.75); outline-offset: 3px;
+}
+.zari .yes.on { animation: zari-confirm .7s cubic-bezier(.2,.7,.2,1) }
+@keyframes zari-confirm {
+  0%   { box-shadow: 0 6px 18px rgba(212,165,83,.16), 0 0 0 0 rgba(242,202,116,.5) }
+  100% { box-shadow: 0 6px 18px rgba(212,165,83,.16), 0 0 0 14px rgba(242,202,116,0) }
+}
+.zari .step button { transition: transform .09s steps(2, end), border-color .2s ease, color .2s ease }
+.zari .step button:active:not(:disabled) { transform: translateY(1px) scale(.96) }
+.zari .step b { transition: transform .18s cubic-bezier(.2,.7,.2,1) }
+.zari .chips button[aria-pressed="true"] { animation: zari-chip .32s ease }
+@keyframes zari-chip { from { transform: scale(.985) } to { transform: none } }
+.zari .wish { transition: border-color .3s ease }
+@media (hover: hover) {
+  .zari .btn:hover { border-color: rgba(242,202,116,.75); background: rgba(242,202,116,.05) }
+  .zari .yes:hover:not(.on) { filter: brightness(1.05) }
+  .zari .no:hover { border-color: rgba(250,244,236,.4); color: var(--ivory) }
+  .zari .chips button:hover { border-color: rgba(242,202,116,.4); color: var(--gold-l) }
+  .zari .step button:hover:not(:disabled) { border-color: rgba(242,202,116,.6); color: var(--gold-l) }
+  .zari .wall .send:hover:not(:disabled) { background: rgba(242,202,116,.12) }
+  .zari .pass:hover { box-shadow: 0 24px 54px rgba(0,0,0,.55) }
+}
+
+/* ---- typography: the name leads, everything else supports ---- */
+.zari .head h1 { letter-spacing: -.012em; line-height: 1.26 }
+.zari .guest .nm { letter-spacing: -.01em; text-shadow: 0 2px 18px rgba(242,202,116,.14) }
+.zari .evsub { color: #9C9389 }
+.zari .head .dt { color: #A9A093 }
+.zari .patch p + p { color: #9C9389 }
+
+/* ---- reduced motion: a clean, finished static state ---- */
+@media (prefers-reduced-motion: reduce) {
+  .zari .dust, .zari .sheet::after { animation: none; display: none }
+  .zari .medallion, .zari .kick, .zari .under, .zari .evname, .zari .evsub, .zari .tapHint,
+  .zari.opened .head, .zari.opened .guest, .zari.opened .patch,
+  .zari .yes.on, .zari .chips button[aria-pressed="true"] { animation: none }
+  .zari.armed .reveal, .zari.armed .pass, .zari.armed .wall .wish { animation: none; opacity: 1; transform: none }
+  .zari button, .zari .btn, .zari input { transition: none }
+}
+
+/* ---------- RSVP state machine ---------- */
+.zari .confirmPanel {
+  border: 1px dashed rgba(242,202,116,.34);
+  background: linear-gradient(180deg, rgba(242,202,116,.045), rgba(242,202,116,.012));
+  padding: 16px 16px 14px;
+  text-align: right;
+}
+.zari .cpHead { margin: 0; font-family: 'Amiri', serif; font-size: 19px; line-height: 1.5; color: var(--gold-l); }
+.zari .cpLine { margin: 6px 0 0; font-size: 11px; line-height: 1.9; color: #A9A093; }
+
+.zari .entry {
+  margin-top: 14px; padding-top: 13px;
+  border-top: 1px dashed rgba(212,165,83,.22);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.zari .entryLbl { font-size: 9.5px; color: var(--gold); letter-spacing: .04em; }
+.zari .entryNo {
+  align-self: flex-start;
+  font-family: 'Amiri', serif; font-size: 26px; line-height: 1.2;
+  letter-spacing: .12em; direction: ltr;
+  color: var(--ivory); background: transparent; border: 0; padding: 0;
+  cursor: pointer; user-select: all; -webkit-user-select: all;
+}
+.zari .entryNo:active { transform: none }
+.zari .entryNote { font-size: 9.5px; color: var(--dim); line-height: 1.8; }
+
+.zari .changeBtn {
+  margin-top: 14px; height: 34px; padding: 0 14px;
+  background: transparent; border: 1px solid rgba(212,165,83,.28);
+  color: var(--muted); font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 10.5px;
+  cursor: pointer;
+}
+.zari .confirmPanel.declined .cpHead { color: var(--ivory) }
+
+.zari .step b.zero {
+  font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 11px; color: var(--muted);
+  min-width: 74px;
+}
+
+.zari .prefs { margin-top: 16px; }
+.zari .prefsHead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.zari .prefsHead span { font-size: 10px; color: var(--muted); }
+.zari .prefsHead em {
+  font-style: normal; font-size: 8.5px; color: var(--dim);
+  border: 1px solid rgba(212,165,83,.22); padding: 1px 6px;
+}
+.zari .prefs .chips { margin-top: 0 }
+.zari .prefs .chips button { padding: 8px 6px; font-size: 9.5px; color: #8F877C }
+
+@media (min-width: 1024px) {
+  .zari .cpHead { font-size: 22px }
+  .zari .cpLine { font-size: 12px }
+  .zari .entryNo { font-size: 30px }
+  .zari .entryLbl, .zari .entryNote { font-size: 10.5px }
+  .zari .prefsHead span { font-size: 11px }
+}

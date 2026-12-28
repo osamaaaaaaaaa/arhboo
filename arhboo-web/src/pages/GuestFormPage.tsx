@@ -9,6 +9,31 @@ interface GuestFormPageProps {
   onSave: (payload: Omit<GuestRecord, 'id' | 'created_at'>) => Promise<void>
 }
 
+function createInviteToken(): string {
+  const bytes = new Uint8Array(24)
+  window.crypto.getRandomValues(bytes)
+  let binary = ''
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte)
+  })
+  return window
+    .btoa(binary)
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '')
+}
+
+const DIAL_CODES = [
+  { value: '20', label: 'مصر +20' },
+  { value: '966', label: 'السعودية +966' },
+  { value: '971', label: 'الإمارات +971' },
+  { value: '965', label: 'الكويت +965' },
+  { value: '974', label: 'قطر +974' },
+  { value: '973', label: 'البحرين +973' },
+  { value: '968', label: 'عمان +968' },
+  { value: '962', label: 'الأردن +962' },
+]
+
 const TIER_OPTIONS: SelectOption[] = [
   { value: 'vip', label: 'شخصيات هامة (VIP)' },
   { value: 'family', label: 'الأهل والعائلة' },
@@ -31,6 +56,7 @@ export const GuestFormPage: React.FC<GuestFormPageProps> = ({
   const [tier, setTier] = useState<GuestTier>('friends')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [dial, setDial] = useState('20')
   const [companions, setCompanions] = useState('0')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -50,13 +76,18 @@ export const GuestFormPage: React.FC<GuestFormPageProps> = ({
 
     setSaving(true)
     try {
+      const digits = phone.replace(/[^0-9]/g, '').replace(/^0+/, '')
+      const fullPhone = phone.trim().startsWith('+')
+        ? phone.trim()
+        : `+${dial}${digits}`
       const code = `ARH-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
       await onSave({
         event_id: eventId,
         name: name.trim(),
-        phone: phone.trim(),
+        phone: fullPhone,
         companions_count: Math.max(0, Number(companions) || 0),
         qr_code: code,
+        invite_token: createInviteToken(),
         status: 'pending',
         tier,
       })
@@ -140,14 +171,31 @@ export const GuestFormPage: React.FC<GuestFormPageProps> = ({
               <label className="text-xs font-medium text-zinc-300 block">
                 رقم الجوال
               </label>
-              <input
-                type="tel"
-                dir="ltr"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+966500000000"
-                className="w-full h-9 px-3 rounded-md bg-[#09090B] border border-zinc-800 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 text-left"
-              />
+              <div className="flex gap-2">
+                <select
+                  value={dial}
+                  onChange={(e) => setDial(e.target.value)}
+                  aria-label="كود الدولة"
+                  className="h-9 px-2 rounded-md bg-[#09090B] border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-zinc-500 cursor-pointer"
+                >
+                  {DIAL_CODES.map((c) => (
+                    <option key={c.value} value={c.value}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="tel"
+                  dir="ltr"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="1000000000"
+                  className="flex-1 min-w-0 h-9 px-3 rounded-md bg-[#09090B] border border-zinc-800 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 text-left"
+                />
+              </div>
+              <p className="text-[10.5px] text-zinc-500">
+                اكتب الرقم من غير كود الدولة، أو اكتبه كامل بالكود.
+              </p>
             </div>
 
             <div className="space-y-1.5">

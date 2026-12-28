@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      {
+        "source": "/i/:token",
+        "destination": "https://wukcqkjucrfngdjpvjsv.supabase.co/functions/v1/invite-og?t=:token",
+        "type": 302
+      }
+    ],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }],
+    "headers": [
+      { "source": "**/*.@(js|css|png|svg|jpg|jpeg|webp|woff2)", "headers": [{ "key": "Cache-Control", "value": "max-age=3600" }] }
+    ]
+  }
+}

@@ -1,0 +1,230 @@
+/* Templates: each one is a whole art direction with its own copy, not a recolour. */
+
+export type TemplateLayout = 'stitch' | 'arch' | 'ink' | 'night' | 'marble' | 'marquee' | 'custom'
+
+export interface TemplateCopy {
+  kicker: string
+  openHint: string
+  openSub: string
+  welcome: string
+  inviteMessage: string
+  rsvpYes: string
+  rsvpNo: string
+  passLabel: string
+  footer: string
+}
+
+export interface InvitationTemplate {
+  id: string
+  name: string
+  blurb: string
+  kind: 'builtin' | 'custom'
+  layout: TemplateLayout
+  vars: Record<string, string>
+  fonts: { display: string; body: string }
+  copy: TemplateCopy
+}
+
+export interface CustomTemplate extends InvitationTemplate {
+  kind: 'custom'
+  layout: 'custom'
+  background?: string
+  accent: string
+  ink: string
+  paper: string
+}
+
+export const BUILTIN_TEMPLATES: InvitationTemplate[] = [
+  {
+    id: 'zari',
+    name: 'الزري',
+    blurb: 'قماش منسوج وخيط ذهبي، الاسم بيتخيّط قدام الضيف. الهوية الأصلية.',
+    kind: 'builtin',
+    layout: 'stitch',
+    fonts: { display: "'Aref Ruqaa', 'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#0B0B0A',
+      '--ivory': '#FAF4EC',
+      '--gold': '#D4A553',
+      '--gold-l': '#F2CA74',
+      '--muted': '#A89F91',
+      '--dim': '#7E766B',
+    },
+    copy: {
+      kicker: 'دعوة كريمة موجهة إلى',
+      openHint: 'اضغط لفتح الدعوة',
+      openSub: 'خيط واحد، غرزة واحدة',
+      welcome: 'دعوة تشريف',
+      inviteMessage: '{name}، شرفنا حضورك {event} — {date}. دعوتك الخاصة: {link}',
+      rsvpYes: 'سأحضر',
+      rsvpNo: 'أعتذر',
+      passLabel: 'بطاقة الدخول',
+      footer: 'منصة أرحبوا للدعوات الذكية',
+    },
+  },
+  {
+    id: 'arch',
+    name: 'القوس',
+    blurb: 'ورق عاجي وقوس محفور، حبر أخضر غامق وخط نسخي كبير. هدوء ومهابة.',
+    kind: 'builtin',
+    layout: 'arch',
+    fonts: { display: "'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#F4EDE1',
+      '--ivory': '#1E2A22',
+      '--gold': '#3F5C46',
+      '--gold-l': '#2F4636',
+      '--muted': '#6B6355',
+      '--dim': '#8A8073',
+      '--tpl-rule': 'rgba(30,42,34,.28)',
+    },
+    copy: {
+      kicker: 'باسم الله، يتشرف بدعوتكم',
+      openHint: 'افتح الدعوة',
+      openSub: 'تفضل بالدخول',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، يسعدنا أن تكون معنا في {event}، {date}. التفاصيل ودعوتك على الرابط: {link}',
+      rsvpYes: 'تشرفنا بالحضور',
+      rsvpNo: 'نعتذر مع الشكر',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا · دعوات خاصة',
+    },
+  },
+  {
+    id: 'ink',
+    name: 'الحبر',
+    blurb: 'صفحة بيضاء وكتلة نص واحدة، عنوان ضخم على اليسار وخطوط شعرية. تحريري صريح.',
+    kind: 'builtin',
+    layout: 'ink',
+    fonts: { display: "'IBM Plex Sans Arabic', sans-serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#FBFAF7',
+      '--ivory': '#101010',
+      '--gold': '#101010',
+      '--gold-l': '#101010',
+      '--muted': '#6A6A6A',
+      '--dim': '#8C8C8C',
+      '--tpl-rule': 'rgba(16,16,16,.22)',
+    },
+    copy: {
+      kicker: 'دعوة',
+      openHint: 'اقرأ الدعوة',
+      openSub: 'صفحة واحدة',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، {event} — {date}. التفاصيل: {link}',
+      rsvpYes: 'آجي',
+      rsvpNo: 'مش هقدر',
+      passLabel: 'رقم الدخول',
+      footer: 'أرحبوا',
+    },
+  },
+  {
+    id: 'night',
+    name: 'الليل',
+    blurb: 'كحلي عميق وفضة، اسم مضيء وخط رفيع متباعد. للسهرات وحفلات الخطوبة.',
+    kind: 'builtin',
+    layout: 'night',
+    fonts: { display: "'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#0A1224',
+      '--ivory': '#EEF2FB',
+      '--gold': '#B9C6E6',
+      '--gold-l': '#DCE6FF',
+      '--muted': '#8E9AB8',
+      '--dim': '#6F7B99',
+      '--tpl-rule': 'rgba(185,198,230,.35)',
+    },
+    copy: {
+      kicker: 'تحت سماء الليل، نتشرف بدعوتك',
+      openHint: 'افتح الدعوة',
+      openSub: 'سهرة لا تُنسى',
+      welcome: 'دعوة سهرة',
+      inviteMessage: '{name}، سهرتنا في {event} يوم {date} — نورنا بوجودك: {link}',
+      rsvpYes: 'هكون معاكم',
+      rsvpNo: 'مش هينفع',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا · دعوات خاصة',
+    },
+  },
+  {
+    id: 'marble',
+    name: 'المرمر',
+    blurb: 'رخام فاتح وتراكوتا، عنوان عريض بتباعد واسع وخط ذهبي رقيق. كلاسيكي محدّث.',
+    kind: 'builtin',
+    layout: 'marble',
+    fonts: { display: "'Amiri', serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#F7F3EE',
+      '--ivory': '#2A211C',
+      '--gold': '#B4553A',
+      '--gold-l': '#9C4630',
+      '--muted': '#7C6E64',
+      '--dim': '#94867C',
+      '--tpl-rule': 'rgba(180,85,58,.30)',
+    },
+    copy: {
+      kicker: 'يتشرفون بدعوتكم',
+      openHint: 'افتحوا الدعوة',
+      openSub: 'تفضلوا بالدخول',
+      welcome: 'دعوة',
+      inviteMessage: '{name}، يشرفنا حضوركم {event} — {date}. الدعوة: {link}',
+      rsvpYes: 'سنحضر',
+      rsvpNo: 'نعتذر',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا · دعوات خاصة',
+    },
+  },
+  {
+    id: 'marquee',
+    name: 'اللوحة',
+    blurb: 'ملصق كبير، حروف عريضة وشريط لون واحد. صاخب ومناسب للأفراح الشعبية.',
+    kind: 'builtin',
+    layout: 'marquee',
+    fonts: { display: "'IBM Plex Sans Arabic', sans-serif", body: "'IBM Plex Sans Arabic', sans-serif" },
+    vars: {
+      '--cloth': '#111111',
+      '--ivory': '#FFF8E7',
+      '--gold': '#FFC531',
+      '--gold-l': '#FFD863',
+      '--muted': '#B9B2A2',
+      '--dim': '#8E8779',
+      '--tpl-rule': 'rgba(255,197,49,.55)',
+    },
+    copy: {
+      kicker: 'فرح كبير',
+      openHint: 'افتح',
+      openSub: 'يلا بينا',
+      welcome: 'فرح',
+      inviteMessage: '{name}! {event} يوم {date} — تعال نفرح سوا: {link}',
+      rsvpYes: 'جاي',
+      rsvpNo: 'مش جاي',
+      passLabel: 'بطاقة الدخول',
+      footer: 'أرحبوا',
+    },
+  },
+]
+
+export const DEFAULT_TEMPLATE_ID = 'zari'
+
+export const getBuiltinTemplate = (id?: string | null): InvitationTemplate =>
+  BUILTIN_TEMPLATES.find((t) => t.id === id) || BUILTIN_TEMPLATES[0]
+
+/** A custom design saved on the invitation itself renders exactly like a built-in. */
+export const resolveTemplate = (
+  config?: { templateId?: string | null; customTemplate?: InvitationTemplate | null } | null
+): InvitationTemplate => {
+  if (config?.customTemplate && (config.templateId === 'custom' || config.templateId === config.customTemplate.id)) {
+    return config.customTemplate
+  }
+  return getBuiltinTemplate(config?.templateId)
+}
+
+export const renderInviteMessage = (
+  tpl: InvitationTemplate,
+  vars: { name: string; event: string; date: string; link: string }
+) =>
+  tpl.copy.inviteMessage
+    .replace(/\{name\}/g, vars.name || '')
+    .replace(/\{event\}/g, vars.event || '')
+    .replace(/\{date\}/g, vars.date || '')
+    .replace(/\{link\}/g, vars.link || '')

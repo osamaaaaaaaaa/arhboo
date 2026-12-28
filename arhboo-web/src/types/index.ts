@@ -22,6 +22,12 @@ export interface InvitationDesignConfig {
   enableRsvp: boolean
   enableMemoryWall: boolean
   enableSmartPass: boolean
+  /** chosen art direction: a built-in template id, or 'custom' */
+  templateId?: string
+  /** the wording that goes out with the invitation, editable per invitation */
+  inviteMessage?: string
+  /** a custom design saved on this invitation, rendered like a built-in */
+  customTemplate?: import('../templates').InvitationTemplate
 }
 
 export interface EventRecord {
@@ -49,6 +55,7 @@ export interface GuestRecord {
   phone: string
   companions_count: number
   qr_code: string
+  invite_token?: string | null
   status: GuestStatus
   tier?: GuestTier
   hospitality_note?: string | null
@@ -95,3 +102,6 @@ export type AppRoute =
   | { name: 'studio' }
   | { name: 'plans' }
   | { name: 'invite'; code: string }
+  | { name: 'lab'; design?: string }
+  | { name: 'event'; eventId: string }
+  | { name: 'door'; eventId?: string }

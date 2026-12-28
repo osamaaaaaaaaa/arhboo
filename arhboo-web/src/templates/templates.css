@@ -1,0 +1,130 @@
+/* Template directions. The palette arrives as CSS variables from the template
+   record; everything here is the layout and type that makes each one its own. */
+
+.zari[data-tpl] { background: var(--cloth); }
+.zari[data-tpl] .sheet { background: var(--cloth); }
+.zari[data-tpl] .grain { opacity: .03; }
+.zari[data-tpl] .brandT { color: var(--muted); }
+.zari[data-tpl] .cover { gap: 26px; }
+.zari[data-tpl] .kick { color: var(--gold); }
+.zari[data-tpl] .stitchName .ghost { fill: var(--ivory); }
+.zari[data-tpl] .stitchName .thread { stroke: var(--gold-l); }
+.zari[data-tpl] .evsub, .zari[data-tpl] .tapHint { color: var(--muted); }
+.zari[data-tpl] .tapHint em { color: var(--dim); }
+
+/* --- القوس: paper, arch, printed serif --- */
+.zari[data-tpl="arch"] .medallion,
+.zari[data-tpl="arch"] .threadSvg,
+.zari[data-tpl="arch"] .threadWide,
+.zari[data-tpl="arch"] .halo { display: none; }
+.zari[data-tpl="arch"] .frameS { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); }
+.zari[data-tpl="arch"] .cover::before {
+  content: ""; position: absolute; inset: 40px 34px auto 34px; height: 52%;
+  border: 1px solid var(--tpl-rule); border-bottom: 0;
+  border-radius: 180px 180px 0 0;
+}
+.zari[data-tpl="arch"] .nameWrap { margin-top: 8vh; }
+.zari[data-tpl="arch"] .stitchName { height: 96px; }
+.zari[data-tpl="arch"] .stitchName .ghost,
+.zari[data-tpl="arch"] .stitchName .thread { font-size: 46px; font-family: 'Amiri', serif; }
+.zari[data-tpl="arch"] .stitchName .thread { stroke-dasharray: none; stroke-width: .6; fill: var(--ivory); }
+.zari[data-tpl="arch"] .stitchName .ghost { fill-opacity: 0; }
+.zari[data-tpl="arch"] .evname { font-family: 'Amiri', serif; font-size: 26px; color: var(--ivory); }
+.zari[data-tpl="arch"] .under { background: var(--tpl-rule); }
+
+/* --- الحبر: white page, editorial, left aligned --- */
+.zari[data-tpl="ink"] .medallion,
+.zari[data-tpl="ink"] .threadSvg,
+.zari[data-tpl="ink"] .threadWide,
+.zari[data-tpl="ink"] .halo,
+.zari[data-tpl="ink"] .frameS { display: none; }
+.zari[data-tpl="ink"] .cover { align-items: flex-start; justify-content: flex-end; padding: 0 26px 64px; text-align: right; }
+.zari[data-tpl="ink"] .nameWrap { text-align: right; }
+.zari[data-tpl="ink"] .brandT { text-align: right; padding: 0 26px; }
+.zari[data-tpl="ink"] .stitchName { width: 100%; height: 120px; margin: 0; }
+.zari[data-tpl="ink"] .stitchName .ghost,
+.zari[data-tpl="ink"] .stitchName .thread { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 54px; font-weight: 600; }
+.zari[data-tpl="ink"] .stitchName .ghost { fill-opacity: 0; }
+.zari[data-tpl="ink"] .stitchName .thread { fill: var(--ivory); stroke: none; }
+.zari[data-tpl="ink"] .evname { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 15px; color: var(--muted); letter-spacing: .02em; }
+.zari[data-tpl="ink"] .tapHint { text-align: right; }
+.zari[data-tpl="ink"] .under { height: 1px; background: var(--tpl-rule); }
+
+/* --- الليل: night sky, silver, spaced thin type --- */
+.zari[data-tpl="night"] .halo { background: radial-gradient(60% 40% at 50% 34%, rgba(185,198,230,.16), transparent 70%); }
+.zari[data-tpl="night"] .medallion { opacity: .8; }
+.zari[data-tpl="night"] .stitchName .ghost,
+.zari[data-tpl="night"] .stitchName .thread { font-family: 'Amiri', serif; letter-spacing: .04em; }
+.zari[data-tpl="night"] .stitchName .thread { stroke-dasharray: 2 6; stroke-width: .9; }
+.zari[data-tpl="night"] .brandT { letter-spacing: .22em; }
+.zari[data-tpl="night"] .evname { letter-spacing: .16em; font-size: 12px; color: var(--gold); }
+
+/* --- المرمر: ivory stone, terracotta, wide classic --- */
+.zari[data-tpl="marble"] .medallion,
+.zari[data-tpl="marble"] .threadSvg,
+.zari[data-tpl="marble"] .threadWide { display: none; }
+.zari[data-tpl="marble"] .frameS { inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); }
+.zari[data-tpl="marble"] .cover::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 96px;
+  width: 74px; height: 1px; background: var(--gold); opacity: .5;
+}
+.zari[data-tpl="marble"] .stitchName { height: 92px; }
+.zari[data-tpl="marble"] .stitchName .ghost,
+.zari[data-tpl="marble"] .stitchName .thread { font-family: 'Amiri', serif; font-size: 40px; letter-spacing: .14em; }
+.zari[data-tpl="marble"] .stitchName .ghost { fill-opacity: 0; }
+.zari[data-tpl="marble"] .stitchName .thread { fill: var(--ivory); stroke: none; }
+.zari[data-tpl="marble"] .evname { font-family: 'Amiri', serif; font-size: 24px; letter-spacing: .06em; }
+
+/* --- اللوحة: poster, heavy, one loud band --- */
+.zari[data-tpl="marquee"] .medallion,
+.zari[data-tpl="marquee"] .threadSvg,
+.zari[data-tpl="marquee"] .threadWide,
+.zari[data-tpl="marquee"] .frameS,
+.zari[data-tpl="marquee"] .halo { display: none; }
+.zari[data-tpl="marquee"] .cover { justify-content: flex-start; padding-top: 12vh; gap: 18px; }
+.zari[data-tpl="marquee"] .cover::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 42%;
+  background: var(--gold); opacity: .12;
+}
+.zari[data-tpl="marquee"] .nameWrap { background: var(--gold); padding: 22px 16px 26px; margin-top: 4vh; }
+.zari[data-tpl="marquee"] .kick { color: #111; font-weight: 700; letter-spacing: .1em; }
+.zari[data-tpl="marquee"] .stitchName { width: 100%; height: 108px; }
+.zari[data-tpl="marquee"] .stitchName .ghost,
+.zari[data-tpl="marquee"] .stitchName .thread { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 52px; font-weight: 800; }
+.zari[data-tpl="marquee"] .stitchName .ghost { fill-opacity: 0; }
+.zari[data-tpl="marquee"] .stitchName .thread { fill: #111; stroke: none; }
+.zari[data-tpl="marquee"] .evname { color: #111; font-weight: 700; font-size: 20px; }
+.zari[data-tpl="marquee"] .evsub { color: rgba(17,17,17,.75); }
+.zari[data-tpl="marquee"] .under { background: rgba(17,17,17,.35); }
+.zari[data-tpl="marquee"] .tapHint { color: var(--ivory); }
+.zari[data-tpl="marquee"] .tapHint em { color: var(--muted); }
+
+/* --- تصميم خاص: the host's own artwork, no built-in ornaments --- */
+.zari[data-tpl="custom"] .medallion,
+.zari[data-tpl="custom"] .threadSvg,
+.zari[data-tpl="custom"] .threadWide,
+.zari[data-tpl="custom"] .frameS,
+.zari[data-tpl="custom"] .halo { display: none; }
+.zari[data-tpl="custom"] .sheet { background-image: var(--tpl-bg, none); background-size: cover; background-position: center; }
+.zari[data-tpl="custom"] .cover { background: var(--tpl-scrim, transparent); }
+.zari[data-tpl="custom"] .stitchName .ghost,
+.zari[data-tpl="custom"] .stitchName .thread { font-family: var(--tpl-display, 'Amiri', serif); }
+.zari[data-tpl="custom"] .stitchName .ghost { fill-opacity: 0; }
+.zari[data-tpl="custom"] .stitchName .thread { fill: var(--gold); stroke: none; }
+
+/* the stitched name animates its own fill; every other direction prints one name only */
+.zari[data-tpl] .stitchName .ghost { animation: none; }
+.zari[data-tpl="arch"] .stitchName .ghost,
+.zari[data-tpl="ink"] .stitchName .ghost,
+.zari[data-tpl="night"] .stitchName .ghost,
+.zari[data-tpl="marble"] .stitchName .ghost,
+.zari[data-tpl="marquee"] .stitchName .ghost,
+.zari[data-tpl="custom"] .stitchName .ghost { fill-opacity: 0; }
+
+/* legibility: secondary lines on paper must read on a phone in daylight */
+.zari[data-tpl="arch"], .zari[data-tpl="marble"], .zari[data-tpl="ink"] { --muted: #4B443A; --dim: #5E564A; }
+.zari[data-tpl="arch"] .evsub, .zari[data-tpl="marble"] .evsub, .zari[data-tpl="ink"] .evsub { font-size: 14px; }
+.zari[data-tpl="arch"] .evsub, .zari[data-tpl="marble"] .evsub { color: #3F392F; }
+.zari[data-tpl="ink"] .evsub { color: #3A3A3A; }
+.zari[data-tpl="arch"] .dt, .zari[data-tpl="marble"] .dt, .zari[data-tpl="ink"] .dt { color: #3F392F; }
+.zari[data-tpl="marquee"] .tapHint, .zari[data-tpl="night"] .tapHint { color: #D8D2C4; }

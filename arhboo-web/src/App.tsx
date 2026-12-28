@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Loader2, Menu } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { backendClient } from './lib/backend'
-import { mapEventGuestRow } from './lib/formatters'
+import { buildInviteUrl, mapEventGuestRow } from './lib/formatters'
 import type {
   AppRoute,
   EventRecord,
@@ -16,9 +16,10 @@ import type {
 import { LoginGate } from './components/LoginGate'
 import { Sidebar } from './components/Sidebar'
 import { ToastContainer, type ToastItem } from './components/ui/Toast'
-import { OverviewPage } from './pages/OverviewPage'
+import { Overview as LedgerOverview } from './pages/ledger/Overview'
 import { EventsPage } from './pages/EventsPage'
-import { EventFormPage } from './pages/EventFormPage'
+import { EventDetail } from './pages/ledger/EventDetail'
+import { Door } from './pages/ledger/Door'
 import { GuestsPage } from './pages/GuestsPage'
 import { GuestFormPage } from './pages/GuestFormPage'
 import { StudioPage } from './pages/StudioPage'
@@ -35,6 +36,13 @@ const ALLOWED_ROLES: UserRole[] = [
 ]
 
 function getInitialRoute(): AppRoute {
+  // Canonical invite route: /invite/<token>
+  const path = window.location.pathname.replace(/\/+$/, '')
+  const pathMatch = /^\/invite\/([^/]+)$/.exec(path)
+  if (pathMatch) {
+    return { name: 'invite', code: decodeURIComponent(pathMatch[1]) }
+  }
+  // Links already sent use /?invite=<code>; keep them working.
   const params = new URLSearchParams(window.location.search)
   const inviteCode = params.get('invite')
   if (inviteCode) {
@@ -207,6 +215,12 @@ export function App() {
     }
   }, [user, loadWorkspaceData])
 
+  // Coming back from a guest's own invitation must show what the guest just did
+  useEffect(() => {
+    if (user && route.name !== 'invite') loadWorkspaceData(user.id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route.name])
+
   // Realtime sync for guest RSVPs and mobile gate check-ins
   useEffect(() => {
     if (!user) return
@@ -295,7 +309,8 @@ export function App() {
   const handleSaveGuest = async (
     payload: Omit<GuestRecord, 'id' | 'created_at'>
   ) => {
-    const inviteUrl = `${window.location.origin}/?invite=${payload.qr_code}`
+    const linkToken = payload.invite_token || payload.qr_code
+    const inviteUrl = buildInviteUrl(window.location.origin, linkToken)
     const { data, error } = await backendClient
       .from('event_guests')
       .insert({
@@ -306,6 +321,7 @@ export function App() {
         companions_allowed: payload.companions_count,
         companions_confirmed: 0,
         qr_code: payload.qr_code,
+        invite_token: payload.invite_token || null,
         invitation_url: inviteUrl,
         guest_status: payload.status,
         rsvp_status: payload.status,
@@ -343,6 +359,74 @@ export function App() {
   const handleDeleteGuest = async (guestId: string) => {
     await backendClient.from('event_guests').delete().eq('id', guestId)
     setGuests((prev) => prev.filter((g) => g.id !== guestId))
+  }
+
+  const makeToken = () => {
+    const bytes = new Uint8Array(24)
+    window.crypto.getRandomValues(bytes)
+    let binary = ''
+    bytes.forEach((b) => {
+      binary += String.fromCharCode(b)
+    })
+    return window.btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  }
+
+  const handleBulkAddGuests = async (
+    eventId: string,
+    rows: { name: string; phone: string }[]
+  ): Promise<number> => {
+    if (!user || rows.length === 0) return 0
+    const payload = rows.map((r) => {
+      const digits = r.phone.replace(/[^0-9]/g, '')
+      const phone = r.phone.startsWith('+')
+        ? r.phone
+        : digits
+        ? `+20${digits.replace(/^0+/, '')}`
+        : ''
+      const qr = `ARH-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
+      const token = makeToken()
+      return {
+        event_id: eventId,
+        owner_user_id: user.id,
+        full_name: r.name,
+        phone,
+        companions_allowed: 0,
+        companions_confirmed: 0,
+        qr_code: qr,
+        invite_token: token,
+        invitation_url: buildInviteUrl(window.location.origin, token),
+        guest_status: 'pending',
+        rsvp_status: 'pending',
+        tier: 'friends',
+      }
+    })
+    const { data, error } = await backendClient.from('event_guests').insert(payload).select()
+    if (error) throw error
+    setGuests((prev) => [
+      ...((data as Record<string, unknown>[] | null) || []).map(mapEventGuestRow),
+      ...prev,
+    ])
+    return data?.length ?? 0
+  }
+
+  const handleCheckIn = async (guestId: string): Promise<{ at: string | null; already: boolean }> => {
+    const guest = guests.find((g) => g.id === guestId)
+    if (!guest) return { at: null, already: false }
+    if (guest.status === 'attended') {
+      return { at: guest.checked_in_at || null, already: true }
+    }
+    const at = new Date().toISOString()
+    const { error } = await backendClient
+      .from('event_guests')
+      .update({ is_checked_in: true, checked_in_at: at, guest_status: 'attended' })
+      .eq('id', guestId)
+    if (error) throw error
+    setGuests((prev) =>
+      prev.map((g) =>
+        g.id === guestId ? { ...g, status: 'attended' as GuestStatus, checked_in_at: at } : g
+      )
+    )
+    return { at, already: false }
   }
 
   const handleSaveDesign = async (
@@ -416,36 +500,8 @@ export function App() {
         guests={guests}
         isAuthenticated={Boolean(user)}
         onBackToDashboard={() => {
-          window.history.replaceState({}, '', window.location.pathname)
+          window.history.replaceState({}, '', '/')
           setRoute({ name: 'overview' })
-        }}
-        onUpdateGuestRsvp={async (
-          guestId,
-          status,
-          companionsCount,
-          hospitalityNote
-        ) => {
-          setGuests((prev) =>
-            prev.map((g) =>
-              g.id === guestId
-                ? {
-                    ...g,
-                    status,
-                    companions_count: companionsCount,
-                    hospitality_note: hospitalityNote,
-                  }
-                : g
-            )
-          )
-          await backendClient
-            .from('event_guests')
-            .update({
-              rsvp_status: status,
-              guest_status: status,
-              companions_confirmed: companionsCount,
-              hospitality_note: hospitalityNote,
-            })
-            .eq('id', guestId)
         }}
       />
     )
@@ -513,7 +569,7 @@ export function App() {
   })()
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex">
+    <div className="ldg">
       <div className="hidden md:flex">
         <Sidebar
           route={route}
@@ -528,7 +584,7 @@ export function App() {
       </div>
 
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
+        <div className="fixed inset-0 z-50 flex md:hidden ldg-drawer">
           <div
             className="fixed inset-0 bg-black/75"
             onClick={() => setMobileNavOpen(false)}
@@ -550,16 +606,9 @@ export function App() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Sticky Executive Topbar (Desktop + Mobile) */}
-        <header className="sticky top-0 z-30 h-14 px-4 md:px-7 border-b border-zinc-800 bg-[#111114]/95 backdrop-blur-sm flex items-center justify-between gap-3">
+        <header className="ldg-topbar sticky top-0 z-30 h-12 px-4 md:px-[52px] border-b border-[rgba(233,229,221,.14)] bg-[#0A0A0A] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen(true)}
-              className="h-8 w-8 rounded-md border border-zinc-800 bg-[#09090B] flex items-center justify-center text-zinc-300 md:hidden"
-            >
-              <Menu className="w-4 h-4" />
-            </button>
-            <span className="text-xs font-medium text-zinc-400 truncate">
+            <span className="text-[10px] tracking-[.14em] text-[#7C7770] truncate">
               {routeBreadcrumb}
             </span>
           </div>
@@ -569,7 +618,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => navigate({ name: 'event_new' })}
-                className="h-8 px-3 rounded-md border border-[#D4A553]/40 bg-[#171613] text-xs font-medium text-[#F2CA74] hover:border-[#F2CA74] transition-colors cursor-pointer"
+                className="text-[12.5px] text-[#E9E5DD] border-b border-[#C9A25B] pb-1 hover:text-white transition-colors cursor-pointer"
               >
                 + مناسبة جديدة
               </button>
@@ -577,9 +626,24 @@ export function App() {
           </div>
         </header>
 
-        <main className="flex-1 p-5 md:p-7 max-w-6xl w-full mx-auto">
+        <header className="ldg-mtop">
+          <div className="ldg-mtop-brand">
+            أرحبوا
+            <small>مكتب المناسبات</small>
+          </div>
+          <div className="ldg-mtop-actions">
+            <button type="button" onClick={() => setMobileNavOpen(true)}>
+              {user.name}
+            </button>
+            <button type="button" onClick={handleSignOut}>
+              خروج
+            </button>
+          </div>
+        </header>
+
+        <main className="ldg-main flex-1 px-4 md:px-[52px] py-8 w-full">
           {dataLoading ? (
-            <div className="py-20 flex items-center justify-center gap-2 text-xs text-zinc-400">
+            <div className="py-20 flex items-center justify-center gap-2 text-xs text-[#7C7770]">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>جاري تحميل بيانات المناسبات...</span>
             </div>
@@ -593,36 +657,49 @@ export function App() {
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               >
                 {route.name === 'overview' && (
-                  <OverviewPage
-                    events={events}
-                    guests={guests}
-                    onNavigate={navigate}
-                  />
+                  <LedgerOverview events={events} guests={guests} onNavigate={navigate} />
                 )}
 
-                {route.name === 'events' && (
+                {(route.name === 'events' || route.name === 'event_new' || route.name === 'event_edit') && (
                   <EventsPage
                     events={events}
                     guestCounts={guestCounts}
                     onNavigate={navigate}
                     onDeleteEvent={handleDeleteEvent}
+                    onSave={handleSaveEvent}
+                    userId={user.id}
+                    openNew={route.name === 'event_new'}
+                    openEditId={route.name === 'event_edit' ? route.eventId : undefined}
+                    guestsByEvent={guests.reduce<Record<string, { confirmed: number; declined: number; attended: number }>>(
+                      (acc, g) => {
+                        const cur = acc[g.event_id] || { confirmed: 0, declined: 0, attended: 0 }
+                        if (g.status === 'confirmed') cur.confirmed += 1
+                        if (g.status === 'declined') cur.declined += 1
+                        if (g.status === 'attended') cur.attended += 1
+                        acc[g.event_id] = cur
+                        return acc
+                      },
+                      {}
+                    )}
                   />
                 )}
 
-                {route.name === 'event_new' && (
-                  <EventFormPage
-                    userId={user.id}
-                    onBack={() => navigate({ name: 'events' })}
-                    onSave={handleSaveEvent}
-                  />
-                )}
+                {route.name === 'event' && (() => {
+                  const ev = events.find((e) => e.id === route.eventId)
+                  return ev ? (
+                    <EventDetail event={ev} guests={guests} onNavigate={navigate} />
+                  ) : (
+                    <p className="ldg-empty">المناسبة دي مش موجودة.</p>
+                  )
+                })()}
 
-                {route.name === 'event_edit' && (
-                  <EventFormPage
-                    userId={user.id}
-                    initialEvent={events.find((e) => e.id === route.eventId)}
-                    onBack={() => navigate({ name: 'events' })}
-                    onSave={handleSaveEvent}
+                {route.name === 'door' && (
+                  <Door
+                    events={events}
+                    guests={guests}
+                    initialEventId={route.eventId}
+                    onCheckIn={handleCheckIn}
+                    onNavigateEvents={() => navigate({ name: 'event_new' })}
                   />
                 )}
 
@@ -633,6 +710,7 @@ export function App() {
                     onNavigate={navigate}
                     onUpdateStatus={handleUpdateGuestStatus}
                     onDeleteGuest={handleDeleteGuest}
+                    onBulkAdd={handleBulkAddGuests}
                   />
                 )}
 
@@ -665,6 +743,24 @@ export function App() {
           )}
         </main>
       </div>
+      <nav className="ldg-bottomnav" aria-label="التنقل">
+        {([
+          { k: 'overview', l: 'النظرة' },
+          { k: 'events', l: 'المناسبات' },
+          { k: 'guests', l: 'الضيوف' },
+          { k: 'door', l: 'البوابة' },
+        ] as { k: AppRoute['name']; l: string }[]).map((it) => (
+          <button
+            key={it.k}
+            type="button"
+            className={route.name === it.k || (it.k === 'events' && route.name.startsWith('event')) ? 'on' : ''}
+            onClick={() => navigate({ name: it.k } as AppRoute)}
+          >
+            <i />
+            {it.l}
+          </button>
+        ))}
+      </nav>
       <ToastContainer toasts={toasts} />
     </div>
   )

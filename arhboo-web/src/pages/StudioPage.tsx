@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { Check, Copy, Eye, Loader2, Palette, QrCode, Save } from 'lucide-react'
+import { Check, Eye, Loader2, Palette, QrCode, Save } from 'lucide-react'
 import type { AppRoute, EventRecord, InvitationDesignConfig } from '../types'
 import { SearchableSelect, type SelectOption } from '../components/ui/SearchableSelect'
 import { ImageUploader } from '../components/ui/ImageUploader'
+import { TemplateLibrary } from './ledger/TemplateLibrary'
+import { BUILTIN_TEMPLATES, resolveTemplate, type CustomTemplate, type InvitationTemplate } from '../templates'
+import { buildInviteUrl } from '../lib/formatters'
 
 interface StudioPageProps {
   userId: string
@@ -42,19 +45,6 @@ export const StudioPage: React.FC<StudioPageProps> = ({
 
   const [saving, setSaving] = useState(false)
   const [savedNotice, setSavedNotice] = useState(false)
-  const [copiedLink, setCopiedLink] = useState(false)
-
-  const handleCopyEventLink = async () => {
-    if (!currentEvent) return
-    const url = `${window.location.origin}/?invite=${currentEvent.id}`
-    try {
-      await navigator.clipboard.writeText(url)
-      setCopiedLink(true)
-      window.setTimeout(() => setCopiedLink(false), 2000)
-    } catch {
-      // ignore clipboard errors
-    }
-  }
 
   useEffect(() => {
     if (currentEvent) {
@@ -72,6 +62,11 @@ export const StudioPage: React.FC<StudioPageProps> = ({
         enableRsvp: currentEvent.design_config?.enableRsvp ?? true,
         enableMemoryWall: currentEvent.design_config?.enableMemoryWall ?? true,
         enableSmartPass: currentEvent.design_config?.enableSmartPass ?? true,
+        templateId: currentEvent.design_config?.templateId || BUILTIN_TEMPLATES[0].id,
+        inviteMessage:
+          currentEvent.design_config?.inviteMessage ||
+          resolveTemplate(currentEvent.design_config).copy.inviteMessage,
+        customTemplate: currentEvent.design_config?.customTemplate,
       })
     }
   }, [currentEvent?.id])
@@ -81,6 +76,39 @@ export const StudioPage: React.FC<StudioPageProps> = ({
     label: e.title,
     hint: e.location,
   }))
+
+  const persist = async (next: InvitationDesignConfig) => {
+    if (!currentEvent) return
+    setConfig(next)
+    setSaving(true)
+    try {
+      await onSaveDesign(currentEvent.id, next)
+      setSavedNotice(true)
+      window.setTimeout(() => setSavedNotice(false), 2200)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handlePickTemplate = (tpl: InvitationTemplate) => {
+    void persist({
+      ...config,
+      templateId: tpl.id,
+      customTemplate: tpl.kind === 'custom' ? (tpl as CustomTemplate) : config.customTemplate,
+      inviteMessage: config.inviteMessage || tpl.copy.inviteMessage,
+    })
+  }
+
+  const handleSaveCustom = (tpl: CustomTemplate) => {
+    try {
+      const key = 'arhboo:custom-templates'
+      const saved = JSON.parse(localStorage.getItem(key) || '[]') as CustomTemplate[]
+      localStorage.setItem(key, JSON.stringify([tpl, ...saved.filter((t) => t.name !== tpl.name)].slice(0, 12)))
+    } catch {
+      /* the design still saves on the invitation */
+    }
+    void persist({ ...config, templateId: 'custom', customTemplate: tpl, inviteMessage: config.inviteMessage || tpl.copy.inviteMessage })
+  }
 
   const handleSave = async () => {
     if (!currentEvent) return
@@ -99,7 +127,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
     return (
       <div className="rounded-lg border border-zinc-800 bg-[#111114] p-10 text-center space-y-3">
         <Palette className="w-8 h-8 text-zinc-500 mx-auto" />
-        <h2 className="text-sm font-semibold text-zinc-100">
+        <h2 className="studio-sec-h">
           استوديو تصميم الدعوات
         </h2>
         <p className="text-xs text-zinc-400">
@@ -145,41 +173,25 @@ export const StudioPage: React.FC<StudioPageProps> = ({
         }
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="studio">
+      <header className="ldg-head">
         <div>
-          <h1 className="text-lg font-semibold text-zinc-100">
-            استوديو تصميم الدعوات
-          </h1>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            خصص هوية الدعوة التفاعلية، المزايا التفاعلية، والمعاينة الفورية قبل الإرسال
-          </p>
+          <div className="ldg-eyebrow">الدعوات</div>
+          <h1 className="ldg-h1">الاستوديو</h1>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="studio-actions">
           {currentEvent && (
             <>
-              <button
-                type="button"
-                onClick={handleCopyEventLink}
-                className="h-8 px-3 rounded-md border border-zinc-800 bg-[#111114] text-xs text-zinc-200 hover:bg-zinc-900 flex items-center gap-1.5"
-              >
-                {copiedLink ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
-                )}
-                <span>{copiedLink ? 'تم نسخ الرابط' : 'نسخ رابط الدعوة'}</span>
-              </button>
               <button
                 type="button"
                 onClick={() =>
                   onNavigate({ name: 'invite', code: currentEvent.id })
                 }
-                className="h-8 px-3 rounded-md border border-zinc-800 bg-[#111114] text-xs text-zinc-200 hover:bg-zinc-900 flex items-center gap-1.5"
+                className="ldg-quiet"
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>فتح صفحة الدعوة</span>
+                <span>افتح الدعوة</span>
               </button>
             </>
           )}
@@ -187,7 +199,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="h-8 px-3 rounded-md bg-zinc-100 text-zinc-950 hover:bg-white text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
+            className="ldg-primary"
           >
             {saving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -196,21 +208,31 @@ export const StudioPage: React.FC<StudioPageProps> = ({
             ) : (
               <Save className="w-3.5 h-3.5" />
             )}
-            <span>{savedNotice ? 'تم الحفظ' : 'حفظ التصميم'}</span>
+            <span>{savedNotice ? 'اتحفظ' : 'حفظ'}</span>
           </button>
         </div>
-      </div>
+      </header>
+
+      <TemplateLibrary
+        currentTemplateId={config.templateId || BUILTIN_TEMPLATES[0].id}
+        currentMessage={config.inviteMessage || ''}
+        inviteLink={currentEvent ? buildInviteUrl(window.location.origin, currentEvent.id) : null}
+        custom={(config.customTemplate as CustomTemplate | undefined) || null}
+        onPick={handlePickTemplate}
+        onSaveCustom={handleSaveCustom}
+        onMessage={(text) => setConfig((prev) => ({ ...prev, inviteMessage: text }))}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Controls Column */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="rounded-lg border border-zinc-800 bg-[#111114] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-zinc-100">
+          <div className="studio-sec">
+            <h2 className="studio-sec-h">
               1. اختيار المناسبة والنمط البصري
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-300 block">
+                <label className="studio-label">
                   المناسبة المستهدفة
                 </label>
                 <SearchableSelect
@@ -221,7 +243,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-300 block">
+                <label className="studio-label">
                   الطابع التصميمي
                 </label>
                 <SearchableSelect
@@ -238,13 +260,13 @@ export const StudioPage: React.FC<StudioPageProps> = ({
             </div>
           </div>
 
-          <div className="rounded-lg border border-zinc-800 bg-[#111114] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-zinc-100">
+          <div className="studio-sec">
+            <h2 className="studio-sec-h">
               2. النصوص والغلاف
             </h2>
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-300 block">
+                <label className="studio-label">
                   عبارة الترحيب الرئيسية
                 </label>
                 <input
@@ -253,12 +275,12 @@ export const StudioPage: React.FC<StudioPageProps> = ({
                   onChange={(e) =>
                     setConfig((prev) => ({ ...prev, welcomeTitle: e.target.value }))
                   }
-                  className="w-full h-9 px-3 rounded-md bg-[#09090B] border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  className="studio-input"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-300 block">
+                <label className="studio-label">
                   توقيع الداعي
                 </label>
                 <input
@@ -267,12 +289,12 @@ export const StudioPage: React.FC<StudioPageProps> = ({
                   onChange={(e) =>
                     setConfig((prev) => ({ ...prev, hostSignature: e.target.value }))
                   }
-                  className="w-full h-9 px-3 rounded-md bg-[#09090B] border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  className="studio-input"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-300 block">
+                <label className="studio-label">
                   صورة الغلاف
                 </label>
                 <ImageUploader
@@ -286,11 +308,11 @@ export const StudioPage: React.FC<StudioPageProps> = ({
             </div>
           </div>
 
-          <div className="rounded-lg border border-zinc-800 bg-[#111114] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-zinc-100">
+          <div className="studio-sec">
+            <h2 className="studio-sec-h">
               3. الوحدات التفاعلية
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="studio-mods">
               {[
                 { key: 'showCountdown', label: 'العداد التنازلي للموعد' },
                 { key: 'enableRsvp', label: 'تأكيد الحضور الذكي والمرافقين' },
@@ -303,7 +325,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
                 return (
                   <label
                     key={mod.key}
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-md border border-zinc-800 bg-[#09090B] cursor-pointer hover:border-zinc-700"
+                    className="studio-mod"
                   >
                     <span className="text-xs text-zinc-200">{mod.label}</span>
                     <input
@@ -326,7 +348,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
 
         {/* Live Mobile Frame Preview */}
         <div className="lg:col-span-5">
-          <div className="sticky top-6 rounded-lg border border-zinc-800 bg-[#111114] p-4 space-y-3">
+          <div className="sticky top-6 studio-preview">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-zinc-300">
                 معاينة شاشة المدعو

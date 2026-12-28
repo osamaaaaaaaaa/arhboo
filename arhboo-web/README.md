@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# أرحبوا — Arhboo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Arabic wedding and event invitations: a guest-facing invitation, an RSVP, a door pass,
+and a host dashboard for events, guests and check-in.
 
-Currently, two official plugins are available:
+Live: https://arhboo.web.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What is in here
 
-## React Compiler
+- `arhboo-web/` — the web app (Vite, React 19, TypeScript, Tailwind 4).
+  - `src/pages/GuestInvitePage.tsx` — the guest invitation, RSVP and pass.
+  - `src/templates/` — the invitation template library: six typographic directions plus
+    the custom-design path, each with its own layout, type and copy.
+  - `src/pages/ledger/` — the host dashboard in the «المحضر» direction
+    (overview, events, single event, guests, bulk add, door check-in, templates).
+  - `src/lib/backend.ts` — Supabase client; URL and anon key come from env with a
+    built-in fallback.
+- `lib/`, `android/`, `ios/` — the Flutter shell.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd arhboo-web
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build and deploy
+
+```bash
+cd arhboo-web
+npm run build
+firebase deploy --only hosting --project arhboo
+```
+
+## Configuration
+
+Copy `arhboo-web/.env.example` to `.env.local`. `.env*` and `.firebase/` are gitignored.
+No service keys belong in this repository; the Supabase anon key is a public client key
+and is protected by row-level security.

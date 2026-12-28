@@ -12,12 +12,17 @@ export function mapEventGuestRow(row: Record<string, unknown>): GuestRecord {
     phone: String(row.phone || ''),
     companions_count: Number(row.companions_allowed ?? row.companions_count ?? 0),
     qr_code: String(row.qr_code || ''),
+    invite_token: (row.invite_token as string | null) ?? null,
     status,
     tier: (row.tier as GuestTier) || 'friends',
     hospitality_note: (row.hospitality_note as string | null) ?? null,
     checked_in_at: (row.checked_in_at as string | null) ?? null,
     created_at: (row.created_at as string | undefined),
   }
+}
+
+export function buildInviteUrl(origin: string, token: string): string {
+  return `${origin}/i/${encodeURIComponent(token)}`
 }
 
 export function formatArabicDate(isoDate: string): string {
@@ -71,6 +76,8 @@ export function buildWhatsAppInviteLink(params: {
   guestName: string
   eventTitle: string
   inviteUrl: string
+  /** the invitation's own wording (template or custom), already filled in */
+  message?: string
 }): string {
   let digits = params.phone.replace(/[^0-9]/g, '')
   if (digits.startsWith('00')) {
@@ -81,7 +88,7 @@ export function buildWhatsAppInviteLink(params: {
     digits = `20${digits.slice(1)}`
   }
 
-  const message =
+  const message = params.message ||
     `أهلاً بك يا ${params.guestName}\n` +
     `يسعدنا ويشرفنا دعوتك لحضور: *${params.eventTitle}*\n\n` +
     `يمكنك فتح دعوتك الخاصة وتأكيد حضورك أو الاعتذار والحصول على بطاقة الدخول عبر الرابط التالي:\n` +

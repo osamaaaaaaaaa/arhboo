@@ -21,6 +21,46 @@ interface LoginGateProps {
 
 const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
+type AuthErrLike = { code?: string; status?: number; message?: string } | null
+
+/* Say what actually happened, and what he can do next. */
+const mapAuthError = (
+  err: AuthErrLike,
+  mode: 'login' | 'register' | 'forgot'
+): { text: string; unconfirmed?: boolean } => {
+  const code = (err?.code || '').toLowerCase()
+  const msg = (err?.message || '').toLowerCase()
+  const has = (...keys: string[]) =>
+    keys.some((k) => code === k || msg.includes(k))
+
+  if (has('user_already_exists', 'email_exists', 'already registered', 'already been registered'))
+    return { text: 'الإيميل ده متسجل قبل كده. ادخل بيه، أو استعمل «نسيت كلمة المرور».' }
+  if (has('email_address_invalid', 'is invalid', 'invalid email', 'email address is invalid'))
+    return { text: 'الإيميل ده مش مقبول. اكتب إيميل صحيح زي name@example.com.' }
+  if (has('weak_password', 'password should be', 'password is too short', 'weak password'))
+    return { text: 'كلمة السر ضعيفة. لازم ٦ حروف على الأقل.' }
+  if (has('email_not_confirmed', 'email not confirmed'))
+    return { text: 'لازم تأكد إيميلك الأول قبل ما تدخل.', unconfirmed: true }
+  if (has('over_email_send_rate_limit', 'email rate limit'))
+    return { text: 'بعتنا رسايل كتير في وقت قصير. استنى شوية وجرّب تاني.' }
+  if (has('over_request_rate_limit', 'request rate limit'))
+    return { text: 'محاولات كتير ورا بعض. استنى دقيقة وجرّب تاني.' }
+  if (has('signup_disabled', 'signups not allowed'))
+    return { text: 'التسجيل مقفول دلوقتي. جرّب بعدين.' }
+  if (has('invalid_credentials', 'invalid login credentials'))
+    return { text: 'الإيميل أو كلمة السر غلط.' }
+  if (!err || err.status === 0 || has('failed to fetch', 'networkerror', 'load failed'))
+    return { text: 'النت قطع. اتأكد من الاتصال وجرّب تاني.' }
+  return {
+    text:
+      mode === 'login'
+        ? 'مش قادرين ندخلك دلوقتي. جرّب تاني بعد شوية.'
+        : mode === 'register'
+        ? 'مش قادرين نعمل الحساب دلوقتي. جرّب تاني بعد شوية.'
+        : 'مش قادرين نبعت الرابط دلوقتي. جرّب تاني بعد شوية.',
+  }
+}
+
 export const LoginGate: React.FC<LoginGateProps> = ({
   onBackHome,
   authError,
@@ -34,6 +74,9 @@ export const LoginGate: React.FC<LoginGateProps> = ({
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(authError || null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [unconfirmed, setUnconfirmed] = useState<string | null>(null)
+  const [resending, setResending] = useState(false)
+  const [resendNote, setResendNote] = useState<string | null>(null)
 
   const switchMode = (next: 'login' | 'register' | 'forgot') => {
     setMode(next)
@@ -43,11 +86,13 @@ export const LoginGate: React.FC<LoginGateProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (loading) return
     setError(null)
     setNotice(null)
+    setResendNote(null)
 
     if (!email.trim()) {
-      setError('يرجى إدخال البريد الإلكتروني')
+      setError('اكتب إيميلك الأول.')
       return
     }
 
@@ -57,24 +102,25 @@ export const LoginGate: React.FC<LoginGateProps> = ({
         const { error: resetErr } =
           await backendClient.auth.resetPasswordForEmail(email.trim())
         if (resetErr) {
-          setError('تعذر إرسال رابط الاستعادة، تأكد من البريد الإلكتروني')
+          setError(mapAuthError(resetErr, 'forgot').text)
         } else {
-          setNotice('تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.')
+          setNotice(`بعتنا رابط استعادة كلمة السر على ${email.trim()}.`)
         }
-      } catch {
-        setError('حدث خطأ غير متوقع، حاول مرة أخرى')
+      } catch (err) {
+        setError(mapAuthError(err as AuthErrLike, 'forgot').text)
       } finally {
         setLoading(false)
       }
       return
     }
 
-    if (!password.trim() || (mode === 'register' && password.length < 6)) {
-      setError(
-        mode === 'register'
-          ? 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل'
-          : 'يرجى إدخال كلمة المرور'
-      )
+    if (!password.trim()) {
+      setError('اكتب كلمة السر.')
+      return
+    }
+
+    if (mode === 'register' && password.length < 6) {
+      setError('كلمة السر قصيرة. لازم ٦ حروف على الأقل.')
       return
     }
 
@@ -87,7 +133,12 @@ export const LoginGate: React.FC<LoginGateProps> = ({
             password,
           })
         if (signInError) {
-          setError('البريد الإلكتروني أو كلمة المرور غير صحيحة')
+          const mapped = mapAuthError(signInError, 'login')
+          setError(mapped.text)
+          if (mapped.unconfirmed) {
+            setUnconfirmed(email.trim())
+            setMode('login')
+          }
         }
       } else {
         const { data, error: signUpError } = await backendClient.auth.signUp({
@@ -103,18 +154,43 @@ export const LoginGate: React.FC<LoginGateProps> = ({
           },
         })
         if (signUpError) {
-          setError('تعذر إنشاء الحساب، تأكد من صحة البيانات أو أن البريد غير مسجل مسبقاً')
+          const mapped = mapAuthError(signUpError, 'register')
+          setError(mapped.text)
+          if (mapped.unconfirmed) {
+            setUnconfirmed(email.trim())
+            setMode('login')
+          }
         } else if (!data.session) {
-          setNotice(
-            'تم إنشاء الحساب بنجاح. يرجى تأكيد بريدك الإلكتروني ثم تسجيل الدخول.'
-          )
+          setUnconfirmed(email.trim())
           setMode('login')
+          setNotice(null)
         }
       }
-    } catch {
-      setError('حدث خطأ غير متوقع أثناء المصادقة')
+    } catch (err) {
+      setError(mapAuthError(err as AuthErrLike, mode).text)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleResend = async () => {
+    if (!unconfirmed || resending) return
+    setResending(true)
+    setResendNote(null)
+    try {
+      const { error: resendErr } = await backendClient.auth.resend({
+        type: 'signup',
+        email: unconfirmed,
+      })
+      setResendNote(
+        resendErr
+          ? mapAuthError(resendErr, 'register').text
+          : `بعتنا رسالة تانية على ${unconfirmed}. افتحها واضغط الرابط.`
+      )
+    } catch (err) {
+      setResendNote(mapAuthError(err as AuthErrLike, 'register').text)
+    } finally {
+      setResending(false)
     }
   }
 
@@ -257,7 +333,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                         dir="ltr"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+966 5X XXX XXXX"
+                        placeholder="+20 1X XXX XXXX"
                         className="w-full h-9 pr-9 pl-3 rounded-md bg-[#111114] border border-zinc-800 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 text-left transition-colors"
                       />
                     </div>
@@ -320,6 +396,34 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                       )}
                     </button>
                   </div>
+                  {mode === 'register' && (
+                    <p className="text-[10.5px] text-zinc-500 leading-relaxed">
+                      ٦ حروف على الأقل.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {unconfirmed && (
+                <div className="rounded-md border border-[#D4A553]/40 bg-[#171613] px-3 py-2.5 space-y-2">
+                  <p className="text-xs font-medium text-[#F2CA74]">
+                    أكد إيميلك الأول
+                  </p>
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    بعتنا رابط التأكيد على {unconfirmed}. افتح الرسالة واضغط الرابط، وبعدها ادخل عادي.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleResend}
+                    disabled={resending}
+                    className="h-8 px-3 rounded-md border border-[#D4A553]/45 bg-transparent text-[11px] text-[#F2CA74] inline-flex items-center gap-1.5 hover:border-[#F2CA74] transition-colors disabled:opacity-50 cursor-pointer"
+                  >
+                    {resending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                    <span>{resending ? 'بنجهز الرسالة…' : 'أعد إرسال التأكيد'}</span>
+                  </button>
+                  {resendNote && (
+                    <p className="text-[10.5px] text-zinc-400 leading-relaxed">{resendNote}</p>
+                  )}
                 </div>
               )}
 
@@ -346,7 +450,13 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                   <ShieldCheck className="w-4 h-4" />
                 )}
                 <span>
-                  {mode === 'login'
+                  {loading
+                    ? mode === 'login'
+                      ? 'بندخل…'
+                      : mode === 'register'
+                      ? 'بنعمل الحساب…'
+                      : 'بنبعت…'
+                    : mode === 'login'
                     ? 'تسجيل الدخول'
                     : mode === 'register'
                     ? 'إنشاء الحساب والمتابعة'
