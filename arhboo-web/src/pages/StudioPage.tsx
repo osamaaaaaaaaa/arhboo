@@ -14,8 +14,29 @@ interface StudioPageProps {
   onNavigate: (route: AppRoute) => void
 }
 
-const THEME_OPTIONS: SelectOption[] = [
-  { value: 'obsidian', label: 'ملكي أوبسيديان وزري (هوية أرحبوا)' },
+function eventDateLabel(iso?: string): string {
+  if (!iso) return 'الأربعاء ٢٧ يناير'
+  try {
+    return new Intl.DateTimeFormat('ar-EG-u-nu-arab', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date(iso))
+  } catch {
+    return iso
+  }
+}
+
+function shortInviteUrl(url: string | null): string {
+  if (!url) return 'arhboo.web.app/i/…'
+  const m = /^https?:\/\/([^/]+)\/(i|invite)\/(.+)$/.exec(url)
+  if (!m) return url.replace(/^https?:\/\//, '')
+  const token = decodeURIComponent(m[3])
+  return `${m[1]}/${m[2]}/${token.slice(0, 8)}…`
+}
+
+const THEME_OPTIONS: SelectOption[] = [  { value: 'obsidian', label: 'ملكي أوبسيديان وزري (هوية أرحبوا)' },
   { value: 'emerald_ivory', label: 'فاخر عربي أصيل (زمردي وعاجي وذهبي)' },
   { value: 'blush_gold', label: 'عاجي ملكي ناعم (Ivory & Bronze)' },
   { value: 'gold', label: 'كلاسيكي ذهبي داكن (Royal Gold)' },
@@ -144,6 +165,14 @@ export const StudioPage: React.FC<StudioPageProps> = ({
     )
   }
 
+  const inviteUrl = currentEvent ? buildInviteUrl(window.location.origin, currentEvent.id) : null
+  const exampleMessage = {
+    guest: 'كريم الشاذلي',
+    event: currentEvent?.title?.trim() || 'حفل زفاف مريم وفيصل',
+    date: eventDateLabel(currentEvent?.event_date),
+    link: shortInviteUrl(inviteUrl),
+  }
+
   const previewStyles =
     config.theme === 'emerald_ivory'
       ? {
@@ -217,7 +246,8 @@ export const StudioPage: React.FC<StudioPageProps> = ({
         userId={userId}
         currentTemplateId={config.templateId || BUILTIN_TEMPLATES[0].id}
         currentMessage={config.inviteMessage || ''}
-        inviteLink={currentEvent ? buildInviteUrl(window.location.origin, currentEvent.id) : null}
+        inviteLink={inviteUrl}
+        example={exampleMessage}
         custom={(config.customTemplate as CustomTemplate | undefined) || null}
         onPick={handlePickTemplate}
         onSaveCustom={handleSaveCustom}

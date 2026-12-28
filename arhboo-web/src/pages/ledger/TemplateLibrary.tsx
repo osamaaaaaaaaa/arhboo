@@ -7,10 +7,18 @@ interface Props {
   currentTemplateId: string
   currentMessage: string
   inviteLink: string | null
+  example: ExampleMessage
   custom: CustomTemplate | null
   onPick: (tpl: InvitationTemplate) => void
   onSaveCustom: (tpl: CustomTemplate) => void
   onMessage: (text: string) => void
+}
+
+export interface ExampleMessage {
+  guest: string
+  event: string
+  date: string
+  link: string
 }
 
 const FONT_CHOICES = [
@@ -19,11 +27,12 @@ const FONT_CHOICES = [
   { value: "'IBM Plex Sans Arabic', sans-serif", label: 'عربي حديث (بدون زخرفة)' },
 ]
 
-const Mini: React.FC<{ tpl: InvitationTemplate; active: boolean; onPick: () => void; link: string | null }> = ({
+const Mini: React.FC<{ tpl: InvitationTemplate; active: boolean; onPick: () => void; link: string | null; ex: ExampleMessage }> = ({
   tpl,
   active,
   onPick,
   link,
+  ex,
 }) => (
   <div className={`tpl-card${active ? ' on' : ''}`} style={tpl.vars as React.CSSProperties}>
     <div
@@ -46,7 +55,7 @@ const Mini: React.FC<{ tpl: InvitationTemplate; active: boolean; onPick: () => v
     <div className="tpl-body">
       <h3>{tpl.name}</h3>
       <p>{tpl.blurb}</p>
-      <p className="tpl-msg">{previewMessage(tpl)}</p>
+      <p className="tpl-msg">{previewMessage(tpl, ex)}</p>
       <div className="tpl-actions">
         <button type="button" className="ldg-primary" onClick={onPick}>
           {active ? 'مختار' : 'اختر'}
@@ -66,6 +75,7 @@ export const TemplateLibrary: React.FC<Props> = ({
   currentTemplateId,
   currentMessage,
   inviteLink,
+  example,
   custom,
   onPick,
   onSaveCustom,
@@ -81,7 +91,7 @@ export const TemplateLibrary: React.FC<Props> = ({
   const [wording, setWording] = useState(custom?.copy.inviteMessage || '')
   const [msgOpen, setMsgOpen] = useState(false)
   const msgTemplate = currentMessage.trim() || '{name}، يسعدنا حضورك {event} — {date}. دعوتك: {link}'
-  const msgExample = previewMessage({ copy: { inviteMessage: msgTemplate } })
+  const msgExample = previewMessage({ copy: { inviteMessage: msgTemplate } }, example)
 
   const draft: CustomTemplate = useMemo(
     () => ({
@@ -144,6 +154,7 @@ export const TemplateLibrary: React.FC<Props> = ({
                 active={currentTemplateId === t.id}
                 onPick={() => onPick(t)}
                 link={inviteLink}
+                ex={example}
               />
             ))}
           </div>
@@ -209,7 +220,7 @@ export const TemplateLibrary: React.FC<Props> = ({
             />
 
             <div className="tpl-custom-preview">
-              <Mini tpl={draft} active={currentTemplateId === 'custom'} onPick={() => onPick(draft)} link={inviteLink} />
+              <Mini tpl={draft} active={currentTemplateId === 'custom'} onPick={() => onPick(draft)} link={inviteLink} ex={example} />
             </div>
 
             <button type="button" className="ldg-primary" onClick={() => onSaveCustom(draft)}>
@@ -245,19 +256,21 @@ export const TemplateLibrary: React.FC<Props> = ({
   )
 }
 
-const SAMPLE = {
-  name: 'كريم الشاذلي',
+const SAMPLE: ExampleMessage = {
+  guest: 'كريم الشاذلي',
   event: 'حفل زفاف مريم وفيصل',
   date: 'الأربعاء ٢٧ يناير',
-  link: 'arhboo.web.app/i/mariam-faisal',
+  link: 'arhboo.web.app/i/…',
 }
 
-function previewMessage(tpl: { copy: { inviteMessage: string } }) {
+export const DEFAULT_EXAMPLE = SAMPLE
+
+function previewMessage(tpl: { copy: { inviteMessage: string } }, ex: ExampleMessage = SAMPLE) {
   return tpl.copy.inviteMessage
-    .replace(/\{name\}/g, SAMPLE.name)
-    .replace(/\{event\}/g, SAMPLE.event)
-    .replace(/\{date\}/g, SAMPLE.date)
-    .replace(/\{link\}/g, SAMPLE.link)
+    .replace(/\{name\}/g, ex.guest)
+    .replace(/\{event\}/g, ex.event)
+    .replace(/\{date\}/g, ex.date)
+    .replace(/\{link\}/g, ex.link)
 }
 
 
