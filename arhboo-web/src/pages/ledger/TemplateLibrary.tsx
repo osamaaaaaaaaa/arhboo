@@ -79,6 +79,9 @@ export const TemplateLibrary: React.FC<Props> = ({
   const [ink, setInk] = useState(custom?.ink || '#0B0B0A')
   const [paper, setPaper] = useState(custom?.paper || '#FAF4EC')
   const [wording, setWording] = useState(custom?.copy.inviteMessage || '')
+  const [msgOpen, setMsgOpen] = useState(false)
+  const msgTemplate = currentMessage.trim() || '{name}، يسعدنا حضورك {event} — {date}. دعوتك: {link}'
+  const msgExample = previewMessage({ copy: { inviteMessage: msgTemplate } })
 
   const draft: CustomTemplate = useMemo(
     () => ({
@@ -217,14 +220,26 @@ export const TemplateLibrary: React.FC<Props> = ({
       </div>
 
       <div className="tpl-message">
-        <label className="studio-label">رسالة الدعوة اللي بتتبعت (تعدّلها لكل مناسبة)</label>
-        <textarea
-          className="studio-input tpl-wording"
-          rows={3}
-          value={currentMessage}
-          onChange={(e) => onMessage(e.target.value)}
-        />
-        <p className="ldg-note">{"{name} · {event} · {date} · {link} بتتبدل تلقائيًا."}</p>
+        <div className="tpl-custom-head">
+          <label className="studio-label">رسالة الدعوة اللي بتتبعت</label>
+          <button type="button" className="ldg-quiet" onClick={() => setMsgOpen((v) => !v)}>
+            {msgOpen ? 'إغلاق' : 'عدّل الصياغة'}
+          </button>
+        </div>
+        <p className="tpl-msg-bubble">{msgExample}</p>
+        <p className="ldg-note">دي الرسالة اللي بتوصل للضيف، باسمه واسم المناسبة والتاريخ والرابط.</p>
+        {msgOpen && (
+          <>
+            <textarea
+              className="studio-input tpl-wording"
+              rows={3}
+              value={currentMessage}
+              onChange={(e) => onMessage(e.target.value)}
+              placeholder="اكتب صياغتك للمناسبة…"
+            />
+            <p className="ldg-note">{"{name} · {event} · {date} · {link} بتتبدل تلقائيًا."}</p>
+          </>
+        )}
       </div>
     </section>
   )
@@ -232,9 +247,9 @@ export const TemplateLibrary: React.FC<Props> = ({
 
 const SAMPLE = {
   name: 'كريم الشاذلي',
-  event: 'حفل زفاف تجريبي',
+  event: 'حفل زفاف مريم وفيصل',
   date: 'الأربعاء ٢٧ يناير',
-  link: 'arhboo.web.app/i/…',
+  link: 'arhboo.web.app/i/mariam-faisal',
 }
 
 function previewMessage(tpl: { copy: { inviteMessage: string } }) {
