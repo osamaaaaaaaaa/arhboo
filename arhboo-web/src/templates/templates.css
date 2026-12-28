@@ -190,10 +190,11 @@
 .zari[data-tplid="stone"] .kick { color: #7A5A22; }
 .zari[data-tplid="stone"] .evsub { color: #4E463B; }
 .zari[data-tplid="stone"] .brandT,
-.zari[data-tplid="stone"] .tapHint,
+.zari[data-tplid="stone"] .tapHint { color: #241F18; font-weight: 600; }
 .zari[data-tplid="stone"] .tapHint em { color: #4E463B; }
 .zari[data-tplid="stone"] .frameS { opacity: .4; }
-.zari[data-tplid="stone"] .tapHint em { color: #6B6154; }
+.zari[data-tplid="stone"] .tapHint em { color: #3B342A; font-weight: 500; }
+.zari[data-tplid="stone"] .tapHint { background: none; }
 
 /* image designs: solid name (no stitch-mask reveal), no hint overlap */
 .zari[data-tpl="image"] .stitchName .thread { mask: none; -webkit-mask: none; font-size: 34px; }
@@ -229,9 +230,11 @@
 
 /* stone: clean stone behind the type, veins stay at the edges */
 .zari[data-tplid="stone"] .nameWrap::before {
-  inset: -34px -22px -26px;
+  inset: -34px -22px -6px;
   background: radial-gradient(56% 62% at 50% 46%, rgba(243,238,229,.95) 0%, rgba(243,238,229,.80) 42%, rgba(243,238,229,.26) 66%, rgba(243,238,229,0) 86%);
-  filter: blur(18px);
+  filter: blur(12px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 94%);
 }
 @media (max-width: 520px) {
   /* phone: the embroidered name is too small to read as thread - set it solid */
@@ -248,7 +251,7 @@
   .zari[data-tplid="stone"] .cover { padding: 17vh 26px 40px; }
   .zari[data-tplid="stone"] .evname { margin-bottom: 10px; }
   .zari[data-tplid="stone"] .evsub { margin-top: 16px; line-height: 2.2; }
-  .zari[data-tplid="stone"] .tapHint { color: #3B342A; }
+  .zari[data-tplid="stone"] .tapHint { color: #241F18; font-weight: 600; }
   .zari[data-tplid="stone"] .tapHint em { color: #4E463B; }
   .zari[data-tplid="brush"] .cover { padding: 0 26px 42px; }
   .zari[data-tplid="brush"] .nameWrap { padding: 0; margin-left: 0; }
