@@ -289,3 +289,11 @@
 .zari[data-tpl="marble"] .pass::before,
 .zari[data-tplid="stone"] .pass::before,
 .zari[data-tplid="foil"] .pass::before { border-color: rgba(250,244,236,.34); }
+
+/* countdown: numerals take the deep ink tone on a light cloth and the light tone
+   on a dark one, the same discipline as the pass. Amiri's ٣ also carries a long
+   flat top bar that reads as a stray hairline over «٣٣», so the numerals run in
+   the UI face, which draws the digit without it. */
+.zari[data-tpl="marble"] .cd b { color: var(--ivory); }
+.zari[data-tpl="marble"] .cd s { color: #5F5349; }
+.zari[data-tpl="marble"] .cd div { border-color: rgba(180,85,58,.38); }
