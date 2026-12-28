@@ -297,3 +297,253 @@
 .zari[data-tpl="marble"] .cd b { color: var(--ivory); }
 .zari[data-tpl="marble"] .cd s { color: #5F5349; }
 .zari[data-tpl="marble"] .cd div { border-color: rgba(180,85,58,.38); }
+
+/* ==========================================================================
+   The type family, recomposed.
+   Each of these is a composition of its own — surface, structure and
+   ornament that belong to that direction — not one layout in another
+   colour. Nothing here is a solid field with type dropped on top.
+   ========================================================================== */
+
+/* ---------- الزري · woven cloth, selvedge, and a stitched panel ----------
+   The page is a bolt of cloth: a twill weave under everything, a gold
+   selvedge down one edge, fringe along the hem, and the invitation itself
+   embroidered onto a panel pinned to the cloth, its medallion straddling
+   the panel's corner. */
+.zari[data-tpl="stitch"] .cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  align-content: stretch;
+  justify-content: stretch;
+  gap: 0;
+  padding: 52px 16px 46px;
+  background:
+    repeating-linear-gradient(0deg, rgba(250,244,236,.028) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(250,244,236,.018) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 62% at 50% 30%, rgba(212,165,83,.13), transparent 74%),
+    var(--cloth);
+}
+/* fringe along the hem */
+.zari[data-tpl="stitch"] .cover::before {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 26px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(212,165,83,.6) 0 1px, transparent 1px 7px);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.85) 0 26%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.85) 0 26%, transparent 100%);
+}
+/* the selvedge: a woven gold stripe down one edge */
+.zari[data-tpl="stitch"] .cover::after {
+  content: ""; position: absolute; inset: 0 0 0 auto; width: 16px; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(212,165,83,.6) 0 6px, transparent 6px 12px) right 4px top 0 / 1px 100% no-repeat,
+    linear-gradient(90deg, rgba(212,165,83,.01), rgba(212,165,83,.15));
+}
+.zari[data-tpl="stitch"] .halo { background: radial-gradient(58% 34% at 50% 42%, rgba(242,202,116,.12), transparent 72%); }
+.zari[data-tpl="stitch"] .frameS { display: none; }
+.zari[data-tpl="stitch"] .medallion { display: none; }
+.zari[data-tpl="stitch"] .brandT {
+  position: static; grid-column: 1; grid-row: 1; justify-self: start; align-self: start;
+  padding: 0 6px 0 0; font-size: 9px; letter-spacing: .2em; color: var(--gold);
+}
+/* the embroidered panel: stitched border, corner rosettes, a medallion on
+   its top corner, a woven band behind the name */
+.zari[data-tpl="stitch"] .nameWrap {
+  grid-column: 1; grid-row: 2; align-self: center;
+  width: 100%; max-width: 620px;
+  padding: 56px 20px 34px;
+  background-color: #100F0D;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23D4A553'><circle cx='50' cy='50' r='46' stroke-width='.8' stroke-dasharray='3 4'/><circle cx='50' cy='50' r='34' stroke-width='.6' stroke-dasharray='2 4' opacity='.8'/><path d='M50 8 92 50 50 92 8 50Z' stroke-width='.8' stroke-dasharray='3 3'/><path d='M22 22h56v56H22Z' stroke-width='.8' stroke-dasharray='3 3'/><circle cx='50' cy='50' r='13' stroke-width='.9'/><circle cx='50' cy='50' r='4' fill='%23D4A553' stroke='none'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/><path d='M4.4 4.4 8.4 8.4 M19.6 4.4 15.6 8.4 M4.4 19.6 8.4 15.6 M19.6 19.6 15.6 15.6' stroke-width='.7' opacity='.65'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/><path d='M4.4 4.4 8.4 8.4 M19.6 4.4 15.6 8.4 M4.4 19.6 8.4 15.6 M19.6 19.6 15.6 15.6' stroke-width='.7' opacity='.65'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/><path d='M4.4 4.4 8.4 8.4 M19.6 4.4 15.6 8.4 M4.4 19.6 8.4 15.6 M19.6 19.6 15.6 15.6' stroke-width='.7' opacity='.65'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/><path d='M4.4 4.4 8.4 8.4 M19.6 4.4 15.6 8.4 M4.4 19.6 8.4 15.6 M19.6 19.6 15.6 15.6' stroke-width='.7' opacity='.65'/></svg>"),
+    linear-gradient(180deg, rgba(212,165,83,.10) 0%, rgba(212,165,83,0) 46%, rgba(0,0,0,.25) 100%);
+  background-repeat: no-repeat;
+  background-position:
+    calc(100% - 30px) -46px,
+    9px 9px, calc(100% - 9px) 9px, 9px calc(100% - 9px), calc(100% - 9px) calc(100% - 9px),
+    0 0;
+  background-size: 92px 92px, 22px 22px, 22px 22px, 22px 22px, 22px 22px, 100% 100%;
+  border: 1px dashed rgba(212,165,83,.5);
+  outline: 1px dashed rgba(212,165,83,.22);
+  outline-offset: -7px;
+  box-shadow: inset 0 0 0 1px rgba(212,165,83,.10), 0 26px 64px rgba(0,0,0,.5);
+}
+.zari[data-tpl="stitch"] .kick { color: var(--gold); letter-spacing: .12em; }
+.zari[data-tpl="stitch"] .tapHint { position: static; grid-column: 1; grid-row: 3; align-self: end; text-align: right; padding-right: 10px; }
+
+/* ---------- القوس · a printed arch on cotton paper ----------
+   The sheet is paper: fibre, a warm deckle at the edges. The invitation is
+   printed inside a drawn arch — double line, columns, keystone, plinth — with
+   a tympanum ornament under the apex and a fleuron under the name. */
+.zari[data-tpl="arch"] .cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  align-content: stretch;
+  justify-content: stretch;
+  gap: 0;
+  padding: 72px 30px 66px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56' fill='none' stroke='%233F5C46' stroke-width='1'><path d='M60 52 V18' opacity='.55'/><path d='M60 26 46 12 60 4 74 12Z' opacity='.9'/><path d='M30 44 44 30 M90 44 76 30' opacity='.45'/><path d='M18 50h84' opacity='.35'/><circle cx='60' cy='34' r='3' fill='%233F5C46' stroke='none' opacity='.8'/></svg>") center top 92px / 120px 56px no-repeat,
+    url("/tpl/arch-frame.svg?v=2") center / calc(100% - 46px) calc(100% - 118px) no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23p)' opacity='.05'/></svg>") 0 0 / 180px 180px repeat,
+    radial-gradient(120% 78% at 50% 16%, #FCF8EF 0%, #F4ECDD 66%, #E9DDC8 100%);
+}
+.zari[data-tpl="arch"] .cover::before,
+.zari[data-tpl="arch"] .cover::after { content: none; }
+.zari[data-tpl="arch"] .halo { background: radial-gradient(52% 26% at 50% 34%, rgba(255,255,255,.5), transparent 72%); }
+.zari[data-tpl="arch"] .frameS { display: none; }
+.zari[data-tpl="arch"] .brandT {
+  position: static; grid-column: 1; grid-row: 1; justify-self: start; align-self: start;
+  font-size: 9px; letter-spacing: .28em; color: var(--muted);
+}
+.zari[data-tpl="arch"] .nameWrap {
+  grid-column: 1; grid-row: 2; align-self: center;
+  margin: 0; padding: 0 14px; max-width: 520px;
+}
+.zari[data-tpl="arch"] .kick {
+  font-family: 'Amiri', serif; font-size: 12px; letter-spacing: .02em;
+  color: var(--muted); margin-bottom: 10px;
+}
+.zari[data-tpl="arch"] .stitchName { width: 100%; max-width: 420px; height: 104px; }
+.zari[data-tpl="arch"] .stitchName .ghost,
+.zari[data-tpl="arch"] .stitchName .thread {
+  font-family: 'Amiri', serif; font-size: 46px;
+}
+/* the arch is printed, not embroidered: a solid serif name, no stitch mask */
+.zari[data-tpl="arch"] .stitchName .thread {
+  mask: none; -webkit-mask: none; stroke: none; fill: var(--ivory);
+}
+.zari[data-tpl="arch"] .stitchName .maskText { display: none; }
+.zari[data-tpl="arch"] .under {
+  width: 160px; height: 12px; margin: 8px auto 16px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12' fill='none' stroke='%233F5C46' stroke-width='1'><path d='M2 6 H56 M104 6 H158'/><path d='M80 1.4 84.6 6 80 10.6 75.4 6Z'/><circle cx='80' cy='6' r='1.2' fill='%233F5C46' stroke='none'/><path d='M62 6 H71 M89 6 H98' opacity='.75'/></svg>") center / contain no-repeat;
+}
+.zari[data-tpl="arch"] .evname { font-family: 'Amiri', serif; font-size: 27px; color: var(--ivory); }
+.zari[data-tpl="arch"] .evsub { color: #4B443A; font-size: 11px; letter-spacing: .02em; margin-top: 12px; }
+.zari[data-tpl="arch"] .tapHint { position: static; grid-column: 1; grid-row: 3; align-self: end; color: #5E564A; }
+.zari[data-tpl="arch"] .tapHint em { color: #6E6557; }
+
+/* both directions at desktop: the composition grows, the structure stays */
+@media (min-width: 1024px) {
+  .zari[data-tpl="stitch"] .cover { padding: 72px 44px 58px; }
+  .zari[data-tpl="stitch"] .brandT { font-size: 10.5px; }
+  .zari[data-tpl="stitch"] .nameWrap {
+    max-width: 940px; padding: 74px 44px 50px;
+    background-position: calc(100% - 54px) -58px, 12px 12px, calc(100% - 12px) 12px, 12px calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), 0 0;
+    background-size: 116px 116px, 26px 26px, 26px 26px, 26px 26px, 26px 26px, 100% 100%;
+  }
+  .zari[data-tpl="stitch"] .stitchName { width: 520px; height: 146px; }
+  .zari[data-tpl="stitch"] .stitchName .thread { stroke-width: 1.05; stroke-dasharray: 2.6 1.5; }
+  .zari[data-tpl="stitch"] .stitchName .ghost { fill-opacity: 1; animation: none; }
+  .zari[data-tpl="arch"] .cover {
+    padding: 84px 60px 72px;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56' fill='none' stroke='%233F5C46' stroke-width='1'><path d='M60 52 V18' opacity='.55'/><path d='M60 26 46 12 60 4 74 12Z' opacity='.9'/><path d='M30 44 44 30 M90 44 76 30' opacity='.45'/><path d='M18 50h84' opacity='.35'/><circle cx='60' cy='34' r='3' fill='%233F5C46' stroke='none' opacity='.8'/></svg>") center top 104px / 140px 64px no-repeat,
+      url("/tpl/arch-frame.svg?v=2") center / 660px calc(100% - 130px) no-repeat,
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23p)' opacity='.05'/></svg>") 0 0 / 180px 180px repeat,
+      radial-gradient(80% 70% at 50% 14%, #FCF8EF 0%, #F4ECDD 66%, #E9DDC8 100%);
+  }
+  .zari[data-tpl="arch"] .nameWrap { max-width: 600px; }
+  .zari[data-tpl="arch"] .stitchName { max-width: 470px; height: 132px; }
+  .zari[data-tpl="arch"] .evname { font-size: 34px; }
+  .zari[data-tpl="arch"] .evsub { font-size: 13px; }
+  .zari[data-tpl="arch"] .kick { font-size: 13px; }
+}
+
+/* =====================================================================
+   The invitation body — the plate each direction is printed on.
+   The cover is only the seal; the composition has to survive into the
+   opened invitation, so the structure lives on .plate.
+   ===================================================================== */
+
+/* --- الزري: a panel of embroidered cloth laid on the cloth of the sheet --- */
+.zari[data-tpl="stitch"] .sheet::after {
+  content: ""; position: absolute; inset: 0 0 0 auto; width: 12px; z-index: 1; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(212,165,83,.5) 0 6px, transparent 6px 12px) right 3px top 0 / 1px 100% no-repeat,
+    linear-gradient(90deg, rgba(212,165,83,.01), rgba(212,165,83,.12));
+}
+.zari[data-tpl="stitch"] .plate {
+  position: relative;
+  margin: 4px auto 0;
+  padding: 26px 16px 22px;
+  background-color: #100F0D;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A553' stroke-width='1'><path d='M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z'/><circle cx='12' cy='12' r='2.3'/></svg>"),
+    linear-gradient(180deg, rgba(212,165,83,.09) 0%, rgba(212,165,83,0) 42%, rgba(0,0,0,.26) 100%);
+  background-repeat: no-repeat;
+  background-position: 7px 7px, calc(100% - 7px) 7px, 7px calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), 0 0;
+  background-size: 18px 18px, 18px 18px, 18px 18px, 18px 18px, 100% 100%;
+  border: 1px dashed rgba(212,165,83,.45);
+  outline: 1px dashed rgba(212,165,83,.18);
+  outline-offset: -6px;
+  box-shadow: 0 20px 54px rgba(0,0,0,.45), inset 0 0 0 1px rgba(212,165,83,.07);
+}
+.zari[data-tpl="stitch"] .plate::before {
+  content: ""; position: absolute; top: -28px; right: -18px; width: 74px; height: 74px; pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23D4A553'><circle cx='50' cy='50' r='46' stroke-width='.8' stroke-dasharray='3 4'/><circle cx='50' cy='50' r='34' stroke-width='.6' stroke-dasharray='2 4' opacity='.8'/><path d='M50 8 92 50 50 92 8 50Z' stroke-width='.8' stroke-dasharray='3 3'/><path d='M22 22h56v56H22Z' stroke-width='.8' stroke-dasharray='3 3'/><circle cx='50' cy='50' r='13' stroke-width='.9'/><circle cx='50' cy='50' r='4' fill='%23D4A553' stroke='none'/></svg>") center / contain no-repeat;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.55));
+}
+.zari[data-tpl="stitch"] .plate .head,
+.zari[data-tpl="stitch"] .plate .guest { text-align: center; }
+.zari[data-tpl="stitch"] .plate .head .u { margin: 14px auto 0; }
+.zari[data-tpl="stitch"] .plate .patch { margin-top: 16px; }
+.zari[data-tpl="stitch"] .plate .patch .lbl { background: #100F0D; }
+.zari[data-tpl="stitch"] .plate .guest { margin-top: 20px; }
+
+/* --- القوس: the invitation printed inside a drawn arch on cotton paper --- */
+.zari[data-tpl="arch"] .sheet { background-color: var(--cloth); }
+.zari[data-tpl="arch"] .sheet::before {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23p)' opacity='.055'/></svg>") 0 0 / 180px 180px repeat,
+    radial-gradient(130% 62% at 50% 0%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 58%),
+    radial-gradient(120% 80% at 50% 100%, rgba(180,158,120,.18) 0%, rgba(180,158,120,0) 52%);
+}
+.zari[data-tpl="arch"] .plate {
+  position: relative;
+  margin: 0 auto;
+  padding: 30% 30px 30px;
+  text-align: center;
+}
+.zari[data-tpl="arch"] .plate::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("/tpl/arch-frame-m.svg") center / 100% 100% no-repeat;
+}
+.zari[data-tpl="arch"] .head { text-align: center; padding-bottom: 4px; }
+.zari[data-tpl="arch"] .head::before {
+  content: ""; display: block; width: 104px; height: 48px; margin: 0 auto 12px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56' fill='none' stroke='%233F5C46' stroke-width='1'><path d='M60 52 V18' opacity='.55'/><path d='M60 26 46 12 60 4 74 12Z' opacity='.9'/><path d='M30 44 44 30 M90 44 76 30' opacity='.45'/><path d='M18 50h84' opacity='.35'/><circle cx='60' cy='34' r='3' fill='%233F5C46' stroke='none' opacity='.8'/></svg>") center / contain no-repeat;
+}
+.zari[data-tpl="arch"] .head .u {
+  width: 84px; height: 1px; margin: 12px auto 0; background: var(--tpl-rule);
+}
+.zari[data-tpl="arch"] .guest { margin-top: 18px; text-align: center; }
+.zari[data-tpl="arch"] .guest::after {
+  content: ""; display: block; width: 132px; height: 12px; margin: 6px auto 0;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12' fill='none' stroke='%233F5C46' stroke-width='1'><path d='M2 6 H56 M104 6 H158'/><path d='M80 1.4 84.6 6 80 10.6 75.4 6Z'/><circle cx='80' cy='6' r='1.2' fill='%233F5C46' stroke='none'/><path d='M62 6 H71 M89 6 H98' opacity='.75'/></svg>") center / contain no-repeat;
+}
+.zari[data-tpl="arch"] .plate .patch {
+  margin-top: 22px; border-top: 1px solid var(--tpl-rule); border-bottom: 1px solid var(--tpl-rule);
+}
+.zari[data-tpl="arch"] .plate .patch .lbl { background: var(--cloth); color: var(--gold); }
+
+@media (min-width: 1024px) {
+  .zari[data-tpl="stitch"] .plate { max-width: 540px; padding: 40px 30px 34px; }
+  .zari[data-tpl="stitch"] .plate::before { top: -40px; right: -30px; width: 104px; height: 104px; }
+  .zari[data-tpl="stitch"] .sheet::after { width: 16px; }
+  .zari[data-tpl="arch"] .sheet { border-left-color: rgba(63,92,70,.16); border-right-color: rgba(63,92,70,.16); }
+  .zari[data-tpl="arch"] .colSide { border-right-color: rgba(63,92,70,.22); }
+  .zari[data-tpl="arch"] .plate { max-width: 560px; padding: 21% 44px 36px; }
+  .zari[data-tpl="arch"] .plate::before { background-image: url("/tpl/arch-frame.svg?v=2"); }
+  .zari[data-tpl="arch"] .head::before { width: 128px; height: 58px; margin-bottom: 14px; }
+}

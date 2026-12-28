@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" preserveAspectRatio="none" fill="none">
+  <!-- «القوس»: a printed arch — double line, columns, keystone, plinth.
+       The lunette runs to y=400 so the title block sits inside the curve
+       and the spring line lands between the date and the guest's name. -->
+  <g stroke="#3F5C46" vector-effect="non-scaling-stroke">
+    <!-- outer arch -->
+    <path d="M20 736 L20 400 C20 200 96 30 180 30 C264 30 340 200 340 400 L340 736" stroke-width="1.5"/>
+    <!-- inner arch -->
+    <path d="M33 736 L33 402 C33 210 104 45 180 45 C256 45 327 210 327 402 L327 736" stroke-width=".7" opacity=".6"/>
+    <!-- spring line where the curve lands on the columns -->
+    <path d="M20 400 H340" stroke-width=".7" opacity=".38"/>
+    <!-- columns: a shading band down each side -->
+    <path d="M20 400 L20 736" stroke-width="6" opacity=".10"/>
+    <path d="M340 400 L340 736" stroke-width="6" opacity=".10"/>
+    <!-- capitals -->
+    <path d="M8 400 H44" stroke-width="1.1"/>
+    <path d="M316 400 H352" stroke-width="1.1"/>
+    <!-- plinth -->
+    <path d="M6 736 H354" stroke-width="2"/>
+    <path d="M6 745 H354" stroke-width=".7" opacity=".55"/>
+    <!-- engraved corner marks, the printer's registration -->
+    <path d="M20 400 L8 400 M340 400 L352 400" stroke-width=".7" opacity=".5"/>
+  </g>
+  <!-- keystone: a cut block sitting on the apex -->
+  <path d="M167 31 L193 31 L189 8 L171 8 Z" fill="#3F5C46" opacity=".85"/>
+  <path d="M171 8 L189 8" stroke="#F4EDE1" stroke-width=".8" opacity=".6"/>
+</svg>

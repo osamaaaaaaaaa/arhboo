@@ -550,6 +550,7 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
 
         <main>
           <div className="colMain">
+          <div className="plate">
           <div className="head reveal in">
             <p className="k">{tpl.copy.welcome}</p>
             <h1>{eventTitle}</h1>
@@ -571,6 +572,7 @@ export const GuestInvitePage: React.FC<GuestInvitePageProps> = ({
             <span className="lbl">المكان</span>
             <p>{venue.hall || matchedEvent.location}</p>
             {venue.city && <p>{venue.city}</p>}
+          </div>
           </div>
           </div>
 
