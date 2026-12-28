@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 24" fill="none">
+  <!-- الحبر: a qalam flourish used wherever a rule would go. -->
+  <path d="M6 14 C60 8 120 8 168 11 C190 12.5 204 10 214 5 C207 13 192 16.5 168 16.5 C116 17 56 17 6 15.5Z" fill="#1C1712"/>
+  <path d="M30 21 C84 17 140 17 186 15" stroke="#9A3324" stroke-width="1.3" opacity=".75"/>
+  <circle cx="222" cy="3" r="0" fill="none"/>
+  <circle cx="10" cy="8" r="1.6" fill="#1C1712" opacity=".7"/>
+</svg>

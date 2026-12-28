@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+  <!-- الحبر: a manuscript leaf. Double margin rules, one great brush sweep
+       behind the name, ink splatter where the qalam rested. -->
+  <defs>
+    <radialGradient id="paper" cx="42%" cy="30%" r="95%">
+      <stop offset="0%" stop-color="#F7F0DF"/>
+      <stop offset="62%" stop-color="#F0E5CE"/>
+      <stop offset="100%" stop-color="#E3D3B2"/>
+    </radialGradient>
+    <filter id="fibre"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="390" height="844" fill="url(#paper)"/>
+  <rect width="390" height="844" filter="url(#fibre)" opacity=".05"/>
+  <!-- manuscript margins: the scribe's double rule, vermilion then ink -->
+  <g fill="none">
+    <rect x="18" y="18" width="354" height="808" stroke="#9A3324" stroke-width="1.4" opacity=".65"/>
+    <rect x="26" y="26" width="338" height="792" stroke="#1C1712" stroke-width=".8" opacity=".55"/>
+    <rect x="330" y="26" width="34" height="792" fill="#9A3324" opacity=".05"/>
+    <path d="M330 26 V818" stroke="#9A3324" stroke-width=".8" opacity=".4"/>
+  </g>
+  <!-- corner knots where the rules meet -->
+  <g fill="#9A3324" opacity=".8">
+    <path d="M18 10 l6 8 -6 8 -6-8Z"/><path d="M372 10 l6 8 -6 8 -6-8Z"/>
+    <path d="M18 818 l6 8 -6 8 -6-8Z"/><path d="M372 818 l6 8 -6 8 -6-8Z"/>
+  </g>
+  <!-- the great sweep: one loaded brush drawn across the leaf -->
+  <path d="M-30 470 C90 380 210 300 300 176 C330 134 356 104 420 66 C372 150 330 214 262 300 C176 408 70 492 -30 540Z" fill="#1C1712" opacity=".07"/>
+  <path d="M-20 560 C110 478 226 396 316 286 C286 392 196 500 60 586 C30 604 4 612 -20 614Z" fill="#1C1712" opacity=".05"/>
+  <!-- a drawn flourish, tapering like a qalam stroke -->
+  <path d="M52 668 C130 636 210 640 268 612 C300 597 322 576 330 552 C336 576 324 600 296 618 C230 660 130 682 52 676Z" fill="#1C1712" opacity=".5"/>
+  <path d="M66 692 C140 672 214 672 272 650" stroke="#9A3324" stroke-width="1.6" fill="none" opacity=".7"/>
+  <!-- splatter -->
+  <g fill="#1C1712">
+    <circle cx="338" cy="540" r="2.6" opacity=".8"/><circle cx="352" cy="556" r="1.5" opacity=".6"/>
+    <circle cx="326" cy="562" r="1.2" opacity=".55"/><circle cx="44" cy="652" r="1.8" opacity=".7"/>
+    <circle cx="58" cy="640" r="1.1" opacity=".5"/><circle cx="306" cy="128" r="1.6" opacity=".45"/>
+    <circle cx="322" cy="112" r="1" opacity=".4"/>
+  </g>
+</svg>
